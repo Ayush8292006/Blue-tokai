@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111111;
+  --color-tokai: #1F3FA8;
+  --color-plume: #0F6E6A;
+  --color-bean: #6B4A35;
+  --color-paper: #F5F1EA;
+  --color-sand: #E8E0D2;
+  --color-mist: #8E8A84;
+
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --ink: #111111;
+  --tokai: #1F3FA8;
+  --plume: #0F6E6A;
+  --bean: #6B4A35;
+  --paper: #F5F1EA;
+  --sand: #E8E0D2;
+  --mist: #8E8A84;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+  position: relative;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fine tactile paper grain across the site */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* Typography helpers */
+.font-editorial {
+  font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.mono-data {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Editorial hairlines */
+.hairline-t {
+  border-top: 1px solid rgba(17, 17, 17, 0.14);
+}
+.hairline-b {
+  border-bottom: 1px solid rgba(17, 17, 17, 0.14);
+}
+.hairline-r {
+  border-right: 1px solid rgba(17, 17, 17, 0.14);
+}
+.hairline-all {
+  border: 1px solid rgba(17, 17, 17, 0.14);
+}
+.hairline-dark-t {
+  border-top: 1px solid rgba(245, 241, 234, 0.15);
+}
+.hairline-dark-b {
+  border-bottom: 1px solid rgba(245, 241, 234, 0.15);
+}
+.hairline-dark-all {
+  border: 1px solid rgba(245, 241, 234, 0.15);
+}
+
+/* Consistent editorial photo grade */
+.photo-grade {
+  filter: contrast(1.03) saturate(0.92) sepia(0.05);
+  transition: transform 0.9s var(--ease-editorial), filter 0.6s var(--ease-editorial);
+}
+.group:hover .photo-grade-zoom {
+  transform: scale(1.04);
+}
+
+/* Clip-path image reveal */
+.clip-reveal {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Underline draw link */
+.link-draw {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-editorial);
+}
+.link-draw:hover::after,
+.link-draw:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Editorial button with left-to-right tokai fill wipe and text roll-up */
+.btn-editorial {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 3px;
+  transition: color 0.45s var(--ease-editorial), border-color 0.45s var(--ease-editorial);
+}
+.btn-editorial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tokai);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-editorial);
+  z-index: 0;
+}
+.btn-editorial:hover::before,
+.btn-editorial:focus-visible::before {
+  transform: scaleX(1);
+}
+.btn-editorial > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-tokai {
+  background: var(--tokai);
+  color: var(--paper);
+}
+.btn-tokai::before {
+  background: var(--ink);
+}
+.btn-tokai-dark::before {
+  background: var(--plume);
+}
+
+/* Text roll-up inner span */
+.btn-roll-wrap {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25;
+}
+.btn-roll-inner {
+  display: block;
+  transition: transform 0.45s var(--ease-editorial);
+}
+.btn-roll-clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  display: block;
+}
+.btn-editorial:hover .btn-roll-inner,
+.btn-editorial:focus-visible .btn-roll-inner {
+  transform: translateY(-100%);
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--tokai);
+  outline-offset: 3px;
+}
+
+/* Hide scrollbars nicely where horizontal rails exist */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
