@@ -14,7 +14,7 @@ export default function PageTransition({ children }) {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         style={{ transformOrigin: 'top' }}
         aria-hidden="true"
-        className="fixed inset-0 z-[70] bg-[#111111] pointer-events-none"
+        className="fixed inset-0 z-[70] bg-[#0B0A09] pointer-events-none"
       />
       <motion.div
         initial={{ opacity: 0.01 }}

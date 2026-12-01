@@ -8,19 +8,20 @@ export default function KnowYourFarmSection() {
   const [selected, setSelected] = useState(FARMS[0]);
 
   return (
-    <section className="bg-[#111111] text-[#F5F1EA] py-20 sm:py-28 overflow-hidden">
+    <section className="bg-[#0B1211] text-[#FAF7F2] py-20 sm:py-28 overflow-hidden border-y border-[#C89B5E]/20">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
         {/* Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 hairline-dark-b">
           <div>
-            <p className="section-label text-[#8E8A84] mb-3">03 — KNOW YOUR FARM</p>
+            <p className="section-label text-[#C89B5E] mb-3">03 — KNOW YOUR FARM</p>
             <h2 className="font-editorial font-light text-[clamp(2.3rem,5vw,4.5rem)] leading-[1.03] tracking-[-0.02em] max-w-2xl">
-              Direct from India&apos;s <em className="italic">shade-grown</em> estates.
+              Direct from India&apos;s <em className="italic text-[#C89B5E]">shade-grown</em>{' '}
+              estates.
             </h2>
           </div>
           <Link
             to="/farms"
-            className="mono-data text-xs text-[#F5F1EA] hover:text-[#1F3FA8] inline-flex items-center gap-2 link-draw self-start md:self-end"
+            className="mono-data text-xs text-[#C89B5E] hover:text-[#FAF7F2] inline-flex items-center gap-2 link-draw self-start md:self-end"
           >
             Explore All 80+ Partner Farms <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -30,8 +31,8 @@ export default function KnowYourFarmSection() {
         <div className="hidden md:grid grid-cols-12 gap-10 pt-12 items-center">
           {/* Architectural Line-Map of South India */}
           <div className="col-span-6 relative">
-            <div className="relative aspect-[4/4.4] w-full max-w-[540px] mx-auto bg-[#161615] hairline-dark-all rounded-[4px] p-6">
-              <div className="flex items-center justify-between mono-data text-[10px] text-[#8E8A84] mb-2">
+            <div className="relative aspect-[4/4.4] w-full max-w-[540px] mx-auto bg-[#101A19] border border-[#C89B5E]/25 rounded-[6px] p-6">
+              <div className="flex items-center justify-between mono-data text-[10px] text-[#C89B5E]/80 mb-2">
                 <span>SOUTH INDIA COFFEE BELT</span>
                 <span>10°N – 15°N · WESTERN GHATS</span>
               </div>
@@ -43,36 +44,35 @@ export default function KnowYourFarmSection() {
                 xmlns="http://www.w3.org/2000/svg"
                 aria-label="Map of South India coffee regions: Karnataka, Kerala, Tamil Nadu"
               >
-                {/* Technical latitude/longitude grid */}
                 {[20, 40, 60, 80].map((pos) => (
                   <g key={pos} opacity="0.12">
-                    <line x1={pos} y1="6" x2={pos} y2="94" stroke="#F5F1EA" strokeWidth="0.25" />
-                    <line x1="6" y1={pos} x2="94" y2={pos} stroke="#F5F1EA" strokeWidth="0.25" />
+                    <line x1={pos} y1="6" x2={pos} y2="94" stroke="#C89B5E" strokeWidth="0.25" />
+                    <line x1="6" y1={pos} x2="94" y2={pos} stroke="#C89B5E" strokeWidth="0.25" />
                   </g>
                 ))}
 
-                {/* Simplified peninsular South India silhouette */}
+                {/* Peninsular South India silhouette */}
                 <path
                   d="M22 10 L74 10 L79 25 L75 44 L67 62 L57 78 L47 92 L41 85 L36 72 L30 56 L26 38 L22 10 Z"
-                  stroke="#F5F1EA"
-                  strokeOpacity="0.28"
+                  stroke="#FAF7F2"
+                  strokeOpacity="0.3"
                   strokeWidth="0.7"
-                  fill="#F5F1EA"
-                  fillOpacity="0.025"
+                  fill="#0A7B73"
+                  fillOpacity="0.1"
                 />
 
-                {/* State divider strokes: Karnataka / Kerala / Tamil Nadu */}
+                {/* State dividers */}
                 <path
                   d="M28 48 C38 47 46 50 54 49 C62 48 68 44 75 44"
-                  stroke="#F5F1EA"
-                  strokeOpacity="0.18"
+                  stroke="#C89B5E"
+                  strokeOpacity="0.25"
                   strokeWidth="0.45"
                   strokeDasharray="1.5 1.5"
                 />
                 <path
                   d="M46 50 C44 62 43 74 47 92"
-                  stroke="#F5F1EA"
-                  strokeOpacity="0.18"
+                  stroke="#C89B5E"
+                  strokeOpacity="0.25"
                   strokeWidth="0.45"
                   strokeDasharray="1.5 1.5"
                 />
@@ -80,24 +80,22 @@ export default function KnowYourFarmSection() {
                 {/* Western Ghats ridge accent */}
                 <path
                   d="M29 18 C32 32 35 46 39 60 C42 70 44 78 46 86"
-                  stroke="#0F6E6A"
-                  strokeOpacity="0.55"
-                  strokeWidth="1.2"
+                  stroke="#0A7B73"
+                  strokeOpacity="0.8"
+                  strokeWidth="1.3"
                   strokeLinecap="round"
                 />
 
-                {/* State labels */}
-                <text x="41" y="21" fill="#8E8A84" fontSize="2.7" fontFamily="JetBrains Mono" letterSpacing="0.4">
+                <text x="41" y="21" fill="#C89B5E" fontSize="2.7" fontFamily="JetBrains Mono" letterSpacing="0.4">
                   KARNATAKA
                 </text>
-                <text x="27" y="74" fill="#8E8A84" fontSize="2.5" fontFamily="JetBrains Mono" letterSpacing="0.35">
+                <text x="27" y="74" fill="#C89B5E" fontSize="2.5" fontFamily="JetBrains Mono" letterSpacing="0.35">
                   KERALA
                 </text>
-                <text x="54" y="72" fill="#8E8A84" fontSize="2.5" fontFamily="JetBrains Mono" letterSpacing="0.35">
+                <text x="54" y="72" fill="#C89B5E" fontSize="2.5" fontFamily="JetBrains Mono" letterSpacing="0.35">
                   TAMIL NADU
                 </text>
 
-                {/* Interactive Estate Pins */}
                 {FARMS.map((farm) => {
                   const active = selected.id === farm.id;
                   return (
@@ -112,20 +110,20 @@ export default function KnowYourFarmSection() {
                           cx={farm.mapPos.x}
                           cy={farm.mapPos.y}
                           r="4.6"
-                          stroke="#1F3FA8"
-                          strokeWidth="0.6"
-                          opacity="0.7"
+                          stroke="#C89B5E"
+                          strokeWidth="0.65"
+                          opacity="0.8"
                         >
                           <animate
                             attributeName="r"
                             from="2.5"
-                            to="6.2"
+                            to="6.5"
                             dur="2.2s"
                             repeatCount="indefinite"
                           />
                           <animate
                             attributeName="opacity"
-                            from="0.8"
+                            from="0.9"
                             to="0"
                             dur="2.2s"
                             repeatCount="indefinite"
@@ -135,15 +133,15 @@ export default function KnowYourFarmSection() {
                       <circle
                         cx={farm.mapPos.x}
                         cy={farm.mapPos.y}
-                        r={active ? '2.3' : '1.5'}
-                        fill={active ? '#1F3FA8' : '#0F6E6A'}
-                        stroke="#F5F1EA"
+                        r={active ? '2.4' : '1.5'}
+                        fill={active ? '#C89B5E' : '#1B45C8'}
+                        stroke="#FAF7F2"
                         strokeWidth={active ? '0.6' : '0.35'}
                       />
                       <text
                         x={farm.mapPos.x + 3.4}
                         y={farm.mapPos.y + 0.9}
-                        fill={active ? '#F5F1EA' : '#8E8A84'}
+                        fill={active ? '#FAF7F2' : '#9AA3A0'}
                         fontSize={active ? '2.8' : '2.3'}
                         fontFamily="Inter Tight, sans-serif"
                       >
@@ -154,17 +152,16 @@ export default function KnowYourFarmSection() {
                 })}
               </svg>
 
-              {/* Quick estate selector pills */}
               <div className="flex flex-wrap gap-1.5 mt-2">
                 {FARMS.map((farm) => (
                   <button
                     key={farm.id}
                     type="button"
                     onClick={() => setSelected(farm)}
-                    className={`mono-data text-[9px] px-2 py-1 rounded-[2px] border transition-colors ${
+                    className={`mono-data text-[9px] px-2.5 py-1 rounded-[3px] border transition-colors ${
                       selected.id === farm.id
-                        ? 'bg-[#1F3FA8] border-[#1F3FA8] text-[#F5F1EA]'
-                        : 'border-[#F5F1EA]/15 text-[#8E8A84] hover:text-[#F5F1EA]'
+                        ? 'bg-[#C89B5E] border-[#C89B5E] text-[#0B0A09] font-medium'
+                        : 'border-[#FAF7F2]/15 text-[#FAF7F2]/70 hover:border-[#C89B5E]'
                     }`}
                   >
                     {farm.region.split(',')[0]}
@@ -174,7 +171,7 @@ export default function KnowYourFarmSection() {
             </div>
           </div>
 
-          {/* Right Dynamic Detail Card */}
+          {/* Right Dynamic Estate Dossier Card */}
           <div className="col-span-6">
             <AnimatePresence mode="wait">
               <motion.div
@@ -183,9 +180,10 @@ export default function KnowYourFarmSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="bg-[#101A19] border border-[#C89B5E]/25 rounded-[6px] p-6 lg:p-7"
               >
                 <div
-                  className="aspect-[16/10] w-full rounded-[4px] overflow-hidden bg-[#1D1C1A] mb-6"
+                  className="aspect-[16/10] w-full rounded-[4px] overflow-hidden bg-[#161311] mb-6"
                   data-cursor="Explore"
                 >
                   <img
@@ -197,30 +195,31 @@ export default function KnowYourFarmSection() {
                 </div>
 
                 <div className="flex items-center justify-between gap-4 mb-2">
-                  <span className="section-label text-[#0F6E6A]">
+                  <span className="section-label text-[#C89B5E]">
                     {selected.region} · {selected.state}
                   </span>
-                  <span className="mono-data text-[11px] text-[#8E8A84]">{selected.altitude}</span>
+                  <span className="mono-data text-[11px] text-[#FAF7F2]/70">
+                    {selected.altitude}
+                  </span>
                 </div>
 
                 <h3 className="font-editorial text-4xl leading-tight mb-4">{selected.name}</h3>
-                <p className="text-sm sm:text-base text-[#F5F1EA]/78 leading-relaxed mb-6">
+                <p className="text-sm sm:text-base text-[#FAF7F2]/78 leading-relaxed mb-6">
                   {selected.summary}
                 </p>
 
-                {/* Mono Roaster's Lab Specs */}
                 <div className="grid grid-cols-3 gap-4 py-4 hairline-dark-t hairline-dark-b mb-6">
                   <div>
-                    <p className="mono-data text-[10px] text-[#8E8A84] mb-1">ALTITUDE</p>
-                    <p className="mono-data text-xs text-[#F5F1EA]">{selected.altitude}</p>
+                    <p className="mono-data text-[10px] text-[#C89B5E]/80 mb-1">ALTITUDE</p>
+                    <p className="mono-data text-xs text-[#FAF7F2]">{selected.altitude}</p>
                   </div>
                   <div>
-                    <p className="mono-data text-[10px] text-[#8E8A84] mb-1">PROCESS</p>
-                    <p className="mono-data text-xs text-[#F5F1EA]">{selected.process}</p>
+                    <p className="mono-data text-[10px] text-[#C89B5E]/80 mb-1">PROCESS</p>
+                    <p className="mono-data text-xs text-[#FAF7F2]">{selected.process}</p>
                   </div>
                   <div>
-                    <p className="mono-data text-[10px] text-[#8E8A84] mb-1">VARIETALS</p>
-                    <p className="mono-data text-xs text-[#F5F1EA]">{selected.varietals}</p>
+                    <p className="mono-data text-[10px] text-[#C89B5E]/80 mb-1">VARIETALS</p>
+                    <p className="mono-data text-xs text-[#FAF7F2]">{selected.varietals}</p>
                   </div>
                 </div>
 
@@ -229,7 +228,7 @@ export default function KnowYourFarmSection() {
                     {selected.notes.map((n) => (
                       <span
                         key={n}
-                        className="mono-data text-[10px] px-2.5 py-1 bg-[#F5F1EA]/10 text-[#F5F1EA] rounded-[2px]"
+                        className="mono-data text-[10px] px-2.5 py-1 bg-[#0A7B73]/25 border border-[#0A7B73]/50 text-[#FAF7F2] rounded-[3px]"
                       >
                         {n}
                       </span>
@@ -237,7 +236,7 @@ export default function KnowYourFarmSection() {
                   </div>
                   <Link
                     to="/farms"
-                    className="mono-data text-xs text-[#F5F1EA] hover:text-[#1F3FA8] inline-flex items-center gap-1.5 link-draw"
+                    className="mono-data text-xs text-[#C89B5E] hover:text-[#FAF7F2] inline-flex items-center gap-1.5 link-draw"
                   >
                     Read Estate Story <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
@@ -252,9 +251,9 @@ export default function KnowYourFarmSection() {
           {FARMS.map((farm) => (
             <article
               key={farm.id}
-              className="snap-center shrink-0 w-[84vw] bg-[#181716] hairline-dark-all rounded-[4px] overflow-hidden"
+              className="snap-center shrink-0 w-[84vw] bg-[#101A19] border border-[#C89B5E]/25 rounded-[6px] overflow-hidden"
             >
-              <div className="aspect-[16/10] bg-[#222]">
+              <div className="aspect-[16/10] bg-[#161311]">
                 <img
                   src={farm.image}
                   alt={farm.name}
@@ -263,12 +262,12 @@ export default function KnowYourFarmSection() {
                 />
               </div>
               <div className="p-5">
-                <p className="mono-data text-[10px] text-[#0F6E6A] mb-1">
+                <p className="mono-data text-[10px] text-[#C89B5E] mb-1">
                   {farm.region} · {farm.state}
                 </p>
                 <h3 className="font-editorial text-2xl mb-2">{farm.name}</h3>
-                <p className="text-xs text-[#F5F1EA]/75 leading-relaxed mb-4">{farm.summary}</p>
-                <div className="flex items-center justify-between mono-data text-[10px] text-[#8E8A84] pt-3 hairline-dark-t">
+                <p className="text-xs text-[#FAF7F2]/75 leading-relaxed mb-4">{farm.summary}</p>
+                <div className="flex items-center justify-between mono-data text-[10px] text-[#FAF7F2]/65 pt-3 hairline-dark-t">
                   <span>{farm.altitude}</span>
                   <span>{farm.process}</span>
                 </div>

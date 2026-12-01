@@ -14,25 +14,25 @@ export default function RoastersShelfSection() {
       : PRODUCTS.filter((p) => p.category === activeFilter);
 
   return (
-    <section className="bg-[#F5F1EA] text-[#111111] py-20 sm:py-28">
+    <section className="bg-[#FAF7F2] text-[#0B0A09] py-20 sm:py-28">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
         {/* Section Heading */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 hairline-b">
           <div>
-            <p className="section-label text-[#8E8A84] mb-3">02 — THE ROASTER&apos;S SHELF</p>
+            <p className="section-label text-[#C89B5E] mb-3">02 — THE ROASTER&apos;S SHELF</p>
             <h2 className="font-editorial font-light text-[clamp(2.4rem,5.2vw,4.6rem)] leading-[1.02] tracking-[-0.02em]">
-              Find your <em className="italic">coffee</em>.
+              Find your <em className="italic text-[#1B45C8]">coffee</em>.
             </h2>
           </div>
 
           <div className="flex flex-col sm:items-end gap-4">
-            <p className="text-sm text-[#8E8A84] max-w-md sm:text-right">
+            <p className="text-sm text-[#7A7268] max-w-md sm:text-right">
               100% Arabica roasted fresh twice a week. Filter by format or explore our full
               single-estate catalog.
             </p>
             <Link
               to="/shop"
-              className="mono-data text-xs text-[#1F3FA8] inline-flex items-center gap-2 link-draw self-start sm:self-end"
+              className="mono-data text-xs text-[#1B45C8] inline-flex items-center gap-2 link-draw self-start sm:self-end"
             >
               View Full Roaster Catalog <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -54,10 +54,10 @@ export default function RoastersShelfSection() {
                 aria-selected={active}
                 type="button"
                 onClick={() => setActiveFilter(chip)}
-                className={`min-h-[40px] px-4 py-2 rounded-[3px] mono-data text-[11px] whitespace-nowrap transition-colors duration-300 border ${
+                className={`min-h-[42px] px-5 py-2 rounded-[4px] mono-data text-[11px] whitespace-nowrap transition-all duration-300 border ${
                   active
-                    ? 'bg-[#111111] text-[#F5F1EA] border-[#111111]'
-                    : 'bg-transparent text-[#111111] border-[#111111]/18 hover:border-[#1F3FA8] hover:text-[#1F3FA8]'
+                    ? 'bg-[#1B45C8] text-[#FAF7F2] border-[#1B45C8]'
+                    : 'bg-white text-[#0B0A09] border-[#0B0A09]/12 hover:border-[#1B45C8] hover:text-[#1B45C8]'
                 }`}
               >
                 {chip}
@@ -74,7 +74,7 @@ export default function RoastersShelfSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-2 md:grid-cols-12 gap-x-4 sm:gap-x-7 gap-y-10 sm:gap-y-14 mt-4"
+            className="grid grid-cols-2 md:grid-cols-12 gap-4 sm:gap-6 mt-4"
           >
             {filtered.map((product, idx) => {
               const isHeroSlot = activeFilter === 'All' && idx === 0;

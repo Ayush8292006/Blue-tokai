@@ -10,12 +10,12 @@ export default function WholesalePage() {
 
   return (
     <PageTransition>
-      <main className="bg-[#111111] text-[#F5F1EA] pt-32 sm:pt-40 pb-24">
+      <main className="bg-[#0B0A09] text-[#FAF7F2] pt-32 sm:pt-40 pb-24">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
           {/* Header */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 hairline-dark-b items-end">
             <div className="lg:col-span-8">
-              <p className="section-label text-[#0F6E6A] mb-3">
+              <p className="section-label text-[#0A7B73] mb-3">
                 CORPORATE · WHOLESALE · PARTNERSHIPS
               </p>
               <h1 className="font-editorial font-light text-[clamp(2.5rem,5.8vw,5.2rem)] leading-[1.0] tracking-[-0.025em]">
@@ -23,7 +23,7 @@ export default function WholesalePage() {
               </h1>
             </div>
             <div className="lg:col-span-4">
-              <p className="text-sm text-[#F5F1EA]/75 leading-relaxed">
+              <p className="text-sm text-[#FAF7F2]/75 leading-relaxed">
                 Direct sourcing from 80+ partner farms, twice-weekly roasting in Gurgaon and
                 Bangalore, Q-Grade quality control, and dedicated barista training centres.
               </p>
@@ -33,7 +33,7 @@ export default function WholesalePage() {
           {/* Editorial Pillar Rows */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 py-16 hairline-dark-b items-center">
             <div className="lg:col-span-6">
-              <div className="aspect-[16/10] rounded-[4px] overflow-hidden bg-[#1D1C1A]">
+              <div className="aspect-[16/10] rounded-[4px] overflow-hidden bg-[#161311]">
                 <img
                   src={PHOTOGRAPHY.roasterDrum}
                   alt="Small-batch specialty coffee roasting"
@@ -42,7 +42,7 @@ export default function WholesalePage() {
                 />
               </div>
             </div>
-            <div className="lg:col-span-6 divide-y divide-[#F5F1EA]/15 hairline-dark-t hairline-dark-b">
+            <div className="lg:col-span-6 divide-y divide-[#FAF7F2]/15 hairline-dark-t hairline-dark-b">
               {[
                 {
                   num: '01',
@@ -61,12 +61,12 @@ export default function WholesalePage() {
                 },
               ].map((item) => (
                 <div key={item.num} className="py-6 grid grid-cols-12 gap-4">
-                  <span className="col-span-2 font-editorial italic text-2xl text-[#1F3FA8]">
+                  <span className="col-span-2 font-editorial italic text-2xl text-[#1B45C8]">
                     {item.num}
                   </span>
                   <div className="col-span-10">
                     <h2 className="font-editorial text-2xl mb-1.5">{item.title}</h2>
-                    <p className="text-sm text-[#F5F1EA]/72 leading-relaxed">{item.text}</p>
+                    <p className="text-sm text-[#FAF7F2]/72 leading-relaxed">{item.text}</p>
                   </div>
                 </div>
               ))}
@@ -75,7 +75,7 @@ export default function WholesalePage() {
 
           {/* Full Enquiry Form */}
           <section className="pt-16 max-w-3xl mx-auto">
-            <p className="section-label text-[#8E8A84] mb-3">PARTNER WITH BLUE TOKAI</p>
+            <p className="section-label text-[#7A7268] mb-3">PARTNER WITH BLUE TOKAI</p>
             <h2 className="font-editorial text-3xl sm:text-4xl mb-8">
               Tell us what you&apos;re brewing.
             </h2>
@@ -90,8 +90,8 @@ export default function WholesalePage() {
                     onClick={() => setEnquiryType(t)}
                     className={`min-h-[40px] px-4 py-2 mono-data text-[11px] rounded-[3px] border transition-colors ${
                       enquiryType === t
-                        ? 'bg-[#1F3FA8] border-[#1F3FA8] text-[#F5F1EA]'
-                        : 'border-[#F5F1EA]/20 text-[#F5F1EA]/75 hover:border-[#F5F1EA]'
+                        ? 'bg-[#1B45C8] border-[#1B45C8] text-[#FAF7F2]'
+                        : 'border-[#FAF7F2]/20 text-[#FAF7F2]/75 hover:border-[#FAF7F2]'
                     }`}
                   >
                     {t}
@@ -101,17 +101,17 @@ export default function WholesalePage() {
             </div>
 
             {submitted ? (
-              <div className="p-8 bg-[#181716] hairline-dark-all rounded-[4px]">
-                <Check className="w-6 h-6 text-[#0F6E6A] mb-3" />
+              <div className="p-8 bg-[#161311] hairline-dark-all rounded-[4px]">
+                <Check className="w-6 h-6 text-[#0A7B73] mb-3" />
                 <h3 className="font-editorial text-3xl mb-2">Thank you for reaching out.</h3>
-                <p className="text-sm text-[#F5F1EA]/75 leading-relaxed mb-6">
+                <p className="text-sm text-[#FAF7F2]/75 leading-relaxed mb-6">
                   Your {enquiryType.toLowerCase()} enquiry has been logged for our team. You can
                   also reach us directly at getcoffee@bluetokai.com.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mono-data text-xs text-[#1F3FA8] link-draw"
+                  className="mono-data text-xs text-[#1B45C8] link-draw"
                 >
                   Submit another enquiry
                 </button>
@@ -122,74 +122,74 @@ export default function WholesalePage() {
                   e.preventDefault();
                   setSubmitted(true);
                 }}
-                className="bg-[#181716] hairline-dark-all rounded-[4px] p-6 sm:p-10 grid grid-cols-1 sm:grid-cols-2 gap-6"
+                className="bg-[#161311] hairline-dark-all rounded-[4px] p-6 sm:p-10 grid grid-cols-1 sm:grid-cols-2 gap-6"
               >
                 <div>
-                  <label className="mono-data text-[10px] text-[#8E8A84] block mb-2">Name *</label>
+                  <label className="mono-data text-[10px] text-[#7A7268] block mb-2">Name *</label>
                   <input
                     required
                     type="text"
                     placeholder="Full name"
-                    className="w-full bg-transparent border-b border-[#F5F1EA]/25 focus:border-[#1F3FA8] py-2.5 text-sm focus:outline-none"
+                    className="w-full bg-transparent border-b border-[#FAF7F2]/25 focus:border-[#1B45C8] py-2.5 text-sm focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mono-data text-[10px] text-[#8E8A84] block mb-2">
+                  <label className="mono-data text-[10px] text-[#7A7268] block mb-2">
                     Company / Brand *
                   </label>
                   <input
                     required
                     type="text"
                     placeholder="Company name"
-                    className="w-full bg-transparent border-b border-[#F5F1EA]/25 focus:border-[#1F3FA8] py-2.5 text-sm focus:outline-none"
+                    className="w-full bg-transparent border-b border-[#FAF7F2]/25 focus:border-[#1B45C8] py-2.5 text-sm focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mono-data text-[10px] text-[#8E8A84] block mb-2">Email *</label>
+                  <label className="mono-data text-[10px] text-[#7A7268] block mb-2">Email *</label>
                   <input
                     required
                     type="email"
                     placeholder="you@company.com"
-                    className="w-full bg-transparent border-b border-[#F5F1EA]/25 focus:border-[#1F3FA8] py-2.5 text-sm focus:outline-none"
+                    className="w-full bg-transparent border-b border-[#FAF7F2]/25 focus:border-[#1B45C8] py-2.5 text-sm focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mono-data text-[10px] text-[#8E8A84] block mb-2">Phone *</label>
+                  <label className="mono-data text-[10px] text-[#7A7268] block mb-2">Phone *</label>
                   <input
                     required
                     type="tel"
                     placeholder="+91 98XXX XXXXX"
-                    className="w-full bg-transparent border-b border-[#F5F1EA]/25 focus:border-[#1F3FA8] py-2.5 text-sm focus:outline-none"
+                    className="w-full bg-transparent border-b border-[#FAF7F2]/25 focus:border-[#1B45C8] py-2.5 text-sm focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mono-data text-[10px] text-[#8E8A84] block mb-2">City</label>
+                  <label className="mono-data text-[10px] text-[#7A7268] block mb-2">City</label>
                   <input
                     type="text"
                     placeholder="Ghaziabad / Delhi NCR / Bangalore..."
-                    className="w-full bg-transparent border-b border-[#F5F1EA]/25 focus:border-[#1F3FA8] py-2.5 text-sm focus:outline-none"
+                    className="w-full bg-transparent border-b border-[#FAF7F2]/25 focus:border-[#1B45C8] py-2.5 text-sm focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mono-data text-[10px] text-[#8E8A84] block mb-2">
+                  <label className="mono-data text-[10px] text-[#7A7268] block mb-2">
                     Monthly Volume / Headcount
                   </label>
                   <input
                     type="text"
                     placeholder="e.g. 25 kg / month or 150 employees"
-                    className="w-full bg-transparent border-b border-[#F5F1EA]/25 focus:border-[#1F3FA8] py-2.5 text-sm focus:outline-none"
+                    className="w-full bg-transparent border-b border-[#FAF7F2]/25 focus:border-[#1B45C8] py-2.5 text-sm focus:outline-none"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="mono-data text-[10px] text-[#8E8A84] block mb-2">Message</label>
+                  <label className="mono-data text-[10px] text-[#7A7268] block mb-2">Message</label>
                   <textarea
                     rows={4}
                     placeholder="Share your equipment setup, timeline, or partnership goals..."
-                    className="w-full bg-transparent border-b border-[#F5F1EA]/25 focus:border-[#1F3FA8] py-2.5 text-sm focus:outline-none resize-none"
+                    className="w-full bg-transparent border-b border-[#FAF7F2]/25 focus:border-[#1B45C8] py-2.5 text-sm focus:outline-none resize-none"
                   />
                 </div>
                 <div className="sm:col-span-2 flex items-center justify-between pt-2">
-                  <span className="mono-data text-[10px] text-[#8E8A84]">
+                  <span className="mono-data text-[10px] text-[#7A7268]">
                     MUHAVRA ENTERPRISES PVT. LTD.
                   </span>
                   <EditorialButton type="submit" variant="tokai-dark" className="px-8">

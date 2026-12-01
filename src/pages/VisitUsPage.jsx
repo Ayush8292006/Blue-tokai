@@ -39,17 +39,17 @@ export default function VisitUsPage() {
 
   return (
     <PageTransition>
-      <main className="bg-[#F5F1EA] text-[#111111] pt-32 sm:pt-40 pb-24">
+      <main className="bg-[#FAF7F2] text-[#0B0A09] pt-32 sm:pt-40 pb-24">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
           {/* Header */}
           <div className="pb-10 hairline-b flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
-              <p className="section-label text-[#0F6E6A] mb-3">CAFES &amp; ROASTERIES</p>
+              <p className="section-label text-[#0A7B73] mb-3">CAFES &amp; ROASTERIES</p>
               <h1 className="font-editorial font-light text-[clamp(2.6rem,6vw,5.4rem)] leading-[0.98] tracking-[-0.025em]">
                 Visit <em className="italic">Blue Tokai</em>.
               </h1>
             </div>
-            <p className="text-sm sm:text-base text-[#111111]/75 max-w-md leading-relaxed">
+            <p className="text-sm sm:text-base text-[#0B0A09]/75 max-w-md leading-relaxed">
               Refractometer-dialed espresso, single-estate pour overs, cold brew, and freshly baked
               pastry counters — starting with our Ghaziabad &amp; NCR cafes.
             </p>
@@ -65,16 +65,16 @@ export default function VisitUsPage() {
                   onClick={() => setCity(c)}
                   className={`min-h-[40px] px-4 py-2 mono-data text-[11px] rounded-[3px] border transition-colors ${
                     city === c
-                      ? 'bg-[#111111] text-[#F5F1EA] border-[#111111]'
-                      : 'border-[#111111]/20 hover:border-[#1F3FA8]'
+                      ? 'bg-[#0B0A09] text-[#FAF7F2] border-[#0B0A09]'
+                      : 'border-[#0B0A09]/20 hover:border-[#1B45C8]'
                   }`}
                 >
                   {c}
                 </button>
               ))}
             </div>
-            <div className="flex items-center gap-2 border-b border-[#111111]/25 pb-1.5 min-w-[240px]">
-              <Search className="w-4 h-4 text-[#8E8A84]" />
+            <div className="flex items-center gap-2 border-b border-[#0B0A09]/25 pb-1.5 min-w-[240px]">
+              <Search className="w-4 h-4 text-[#7A7268]" />
               <input
                 type="text"
                 value={query}
@@ -98,8 +98,8 @@ export default function VisitUsPage() {
                     onClick={() => setSelectedOutlet(outlet)}
                     className={`p-6 rounded-[4px] border cursor-pointer transition-colors ${
                       active
-                        ? 'bg-[#E8E0D2] border-[#1F3FA8]'
-                        : 'bg-[#F5F1EA] border-[#111111]/14 hover:bg-[#E8E0D2]/50'
+                        ? 'bg-[#EFE9DF] border-[#1B45C8]'
+                        : 'bg-[#FAF7F2] border-[#0B0A09]/14 hover:bg-[#EFE9DF]/50'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-4 mb-2">
@@ -114,27 +114,27 @@ export default function VisitUsPage() {
                       <span
                         className={`mono-data text-[10px] px-2 py-1 rounded-[2px] shrink-0 ${
                           status.isOpen
-                            ? 'bg-[#0F6E6A]/15 text-[#0F6E6A]'
-                            : 'bg-[#111111]/10 text-[#111111]/70'
+                            ? 'bg-[#0A7B73]/15 text-[#0A7B73]'
+                            : 'bg-[#0B0A09]/10 text-[#0B0A09]/70'
                         }`}
                       >
                         {status.isOpen ? 'OPEN' : 'CLOSED'}
                       </span>
                     </div>
 
-                    <p className="text-sm text-[#111111]/75 leading-relaxed mb-3">
+                    <p className="text-sm text-[#0B0A09]/75 leading-relaxed mb-3">
                       {outlet.address}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-[#111111]/80 mb-4">
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-[#0B0A09]/80 mb-4">
                       {outlet.rating && (
                         <span className="inline-flex items-center gap-1 font-medium">
-                          <Star className="w-3.5 h-3.5 fill-[#1F3FA8] text-[#1F3FA8]" />
+                          <Star className="w-3.5 h-3.5 fill-[#1B45C8] text-[#1B45C8]" />
                           {outlet.rating}★ ({outlet.reviews} reviews)
                         </span>
                       )}
                       <span className="inline-flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-[#8E8A84]" />
+                        <Clock className="w-3.5 h-3.5 text-[#7A7268]" />
                         {outlet.hours}
                       </span>
                     </div>
@@ -143,7 +143,7 @@ export default function VisitUsPage() {
                       <a
                         href={outlet.telHref}
                         onClick={(e) => e.stopPropagation()}
-                        className="mono-data text-[11px] inline-flex items-center gap-1.5 text-[#111111] hover:text-[#1F3FA8]"
+                        className="mono-data text-[11px] inline-flex items-center gap-1.5 text-[#0B0A09] hover:text-[#1B45C8]"
                       >
                         <Phone className="w-3.5 h-3.5" /> {outlet.phone}
                       </a>
@@ -152,7 +152,7 @@ export default function VisitUsPage() {
                         target="_blank"
                         rel="noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="mono-data text-[11px] inline-flex items-center gap-1.5 text-[#1F3FA8] link-draw"
+                        className="mono-data text-[11px] inline-flex items-center gap-1.5 text-[#1B45C8] link-draw"
                       >
                         <Navigation className="w-3.5 h-3.5" /> Directions
                       </a>
@@ -164,24 +164,24 @@ export default function VisitUsPage() {
 
             {/* Right Sticky Map Embed + Selected Outlet Photo */}
             <div className="lg:col-span-6 lg:sticky lg:top-28 space-y-6">
-              <div className="bg-[#E8E0D2] hairline-all rounded-[4px] overflow-hidden">
-                <div className="aspect-[16/9] bg-[#111111] relative">
+              <div className="bg-[#EFE9DF] hairline-all rounded-[4px] overflow-hidden">
+                <div className="aspect-[16/9] bg-[#0B0A09] relative">
                   <img
                     src={selectedOutlet.image}
                     alt={selectedOutlet.name}
                     className="w-full h-full object-cover photo-grade"
                   />
-                  <span className="mono-data text-[10px] bg-[#111111]/85 text-[#F5F1EA] px-3 py-1.5 rounded-[2px] absolute bottom-3 left-3">
+                  <span className="mono-data text-[10px] bg-[#0B0A09]/85 text-[#FAF7F2] px-3 py-1.5 rounded-[2px] absolute bottom-3 left-3">
                     {isOpen ? `OPEN NOW · ${formattedTime}` : `CLOSED · ${formattedTime}`}
                   </span>
                 </div>
                 <div className="p-6">
                   <h3 className="font-editorial text-2xl">{selectedOutlet.name}</h3>
-                  <p className="text-sm text-[#111111]/75 mt-1">{selectedOutlet.address}</p>
+                  <p className="text-sm text-[#0B0A09]/75 mt-1">{selectedOutlet.address}</p>
                 </div>
               </div>
 
-              <div className="aspect-[16/11] w-full rounded-[4px] overflow-hidden hairline-all bg-[#E8E0D2]">
+              <div className="aspect-[16/11] w-full rounded-[4px] overflow-hidden hairline-all bg-[#EFE9DF]">
                 <iframe
                   title={`Map location for ${selectedOutlet.name}`}
                   src={`https://maps.google.com/maps?q=${mapQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
@@ -195,12 +195,12 @@ export default function VisitUsPage() {
 
           {/* Cafe Menu Highlights Strip */}
           <section className="mt-20 py-10 hairline-t hairline-b">
-            <p className="section-label text-[#8E8A84] mb-4">ACROSS OUR CAFES</p>
+            <p className="section-label text-[#7A7268] mb-4">ACROSS OUR CAFES</p>
             <div className="flex flex-wrap gap-3">
               {BRAND_COPY.cafeMenuHighlights.map((item) => (
                 <span
                   key={item}
-                  className="font-editorial text-xl sm:text-2xl px-4 py-2 bg-[#E8E0D2] rounded-[3px]"
+                  className="font-editorial text-xl sm:text-2xl px-4 py-2 bg-[#EFE9DF] rounded-[3px]"
                 >
                   {item}
                 </span>
@@ -210,7 +210,7 @@ export default function VisitUsPage() {
 
           {/* Gurgaon & Bangalore Roasteries */}
           <section id="roasteries" className="mt-20">
-            <p className="section-label text-[#0F6E6A] mb-3">ROASTERY TOURS ON REQUEST</p>
+            <p className="section-label text-[#0A7B73] mb-3">ROASTERY TOURS ON REQUEST</p>
             <h2 className="font-editorial font-light text-4xl sm:text-5xl mb-10">
               Our <em className="italic">Roasteries</em>.
             </h2>
@@ -219,7 +219,7 @@ export default function VisitUsPage() {
               {ROASTERIES.map((roastery) => (
                 <article
                   key={roastery.city}
-                  className="bg-[#111111] text-[#F5F1EA] rounded-[4px] overflow-hidden"
+                  className="bg-[#0B0A09] text-[#FAF7F2] rounded-[4px] overflow-hidden"
                 >
                   <div className="aspect-[16/10]">
                     <img
@@ -230,16 +230,16 @@ export default function VisitUsPage() {
                     />
                   </div>
                   <div className="p-7">
-                    <p className="mono-data text-[10px] text-[#0F6E6A] mb-2">{roastery.city}</p>
+                    <p className="mono-data text-[10px] text-[#0A7B73] mb-2">{roastery.city}</p>
                     <h3 className="font-editorial text-2xl sm:text-3xl mb-3">{roastery.title}</h3>
-                    <p className="text-sm text-[#F5F1EA]/75 leading-relaxed mb-5">
+                    <p className="text-sm text-[#FAF7F2]/75 leading-relaxed mb-5">
                       {roastery.detail}
                     </p>
                     <a
                       href={`mailto:getcoffee@bluetokai.com?subject=${encodeURIComponent(
                         `${roastery.city} Roastery Tour Request`
                       )}`}
-                      className="mono-data text-xs text-[#F5F1EA] hover:text-[#1F3FA8] link-draw"
+                      className="mono-data text-xs text-[#FAF7F2] hover:text-[#1B45C8] link-draw"
                     >
                       Request a Tour →
                     </a>

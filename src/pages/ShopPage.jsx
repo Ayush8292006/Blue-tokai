@@ -82,7 +82,7 @@ export default function ShopPage() {
   const FilterControls = () => (
     <div className="space-y-8">
       <div>
-        <p className="section-label text-[#8E8A84] mb-3">Category</p>
+        <p className="section-label text-[#7A7268] mb-3">Category</p>
         <div className="flex flex-col gap-1.5">
           {SHELF_FILTERS.map((c) => (
             <button
@@ -91,8 +91,8 @@ export default function ShopPage() {
               onClick={() => handleCategoryChange(c)}
               className={`text-left text-sm py-1.5 px-2.5 rounded-[2px] transition-colors ${
                 category === c
-                  ? 'bg-[#111111] text-[#F5F1EA]'
-                  : 'hover:bg-[#E8E0D2] text-[#111111]/85'
+                  ? 'bg-[#0B0A09] text-[#FAF7F2]'
+                  : 'hover:bg-[#EFE9DF] text-[#0B0A09]/85'
               }`}
             >
               {c}
@@ -102,7 +102,7 @@ export default function ShopPage() {
       </div>
 
       <div className="hairline-t pt-6">
-        <p className="section-label text-[#8E8A84] mb-3">Roast Profile</p>
+        <p className="section-label text-[#7A7268] mb-3">Roast Profile</p>
         <div className="flex flex-wrap gap-1.5">
           {ROAST_FILTERS.map((r) => (
             <button
@@ -111,8 +111,8 @@ export default function ShopPage() {
               onClick={() => setRoast(r)}
               className={`mono-data text-[10px] px-2.5 py-1.5 rounded-[2px] border transition-colors ${
                 roast === r
-                  ? 'bg-[#1F3FA8] text-[#F5F1EA] border-[#1F3FA8]'
-                  : 'border-[#111111]/18 hover:border-[#1F3FA8]'
+                  ? 'bg-[#1B45C8] text-[#FAF7F2] border-[#1B45C8]'
+                  : 'border-[#0B0A09]/18 hover:border-[#1B45C8]'
               }`}
             >
               {r}
@@ -122,7 +122,7 @@ export default function ShopPage() {
       </div>
 
       <div className="hairline-t pt-6">
-        <p className="section-label text-[#8E8A84] mb-3">Process</p>
+        <p className="section-label text-[#7A7268] mb-3">Process</p>
         <div className="flex flex-wrap gap-1.5">
           {PROCESS_FILTERS.map((pr) => (
             <button
@@ -131,8 +131,8 @@ export default function ShopPage() {
               onClick={() => setProcess(pr)}
               className={`mono-data text-[10px] px-2.5 py-1.5 rounded-[2px] border transition-colors ${
                 process === pr
-                  ? 'bg-[#0F6E6A] text-[#F5F1EA] border-[#0F6E6A]'
-                  : 'border-[#111111]/18 hover:border-[#0F6E6A]'
+                  ? 'bg-[#0A7B73] text-[#FAF7F2] border-[#0A7B73]'
+                  : 'border-[#0B0A09]/18 hover:border-[#0A7B73]'
               }`}
             >
               {pr}
@@ -142,7 +142,7 @@ export default function ShopPage() {
       </div>
 
       <div className="hairline-t pt-6">
-        <p className="section-label text-[#8E8A84] mb-3">Flavour Notes</p>
+        <p className="section-label text-[#7A7268] mb-3">Flavour Notes</p>
         <div className="flex flex-wrap gap-1.5">
           {NOTE_FILTERS.map((n) => (
             <button
@@ -151,8 +151,8 @@ export default function ShopPage() {
               onClick={() => setNote(n)}
               className={`mono-data text-[10px] px-2.5 py-1.5 rounded-[2px] border transition-colors ${
                 note === n
-                  ? 'bg-[#111111] text-[#F5F1EA] border-[#111111]'
-                  : 'border-[#111111]/18 hover:border-[#111111]'
+                  ? 'bg-[#0B0A09] text-[#FAF7F2] border-[#0B0A09]'
+                  : 'border-[#0B0A09]/18 hover:border-[#0B0A09]'
               }`}
             >
               {n}
@@ -163,7 +163,7 @@ export default function ShopPage() {
 
       <div className="hairline-t pt-6">
         <div className="flex items-center justify-between mb-2">
-          <p className="section-label text-[#8E8A84]">Max Price</p>
+          <p className="section-label text-[#7A7268]">Max Price</p>
           <span className="mono-data text-[11px]">₹{maxPrice}</span>
         </div>
         <input
@@ -173,14 +173,14 @@ export default function ShopPage() {
           step={50}
           value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
-          className="w-full accent-[#1F3FA8]"
+          className="w-full accent-[#1B45C8]"
         />
       </div>
 
       <button
         type="button"
         onClick={resetAll}
-        className="mono-data text-[10px] text-[#8E8A84] hover:text-[#1F3FA8] link-draw"
+        className="mono-data text-[10px] text-[#7A7268] hover:text-[#1B45C8] link-draw"
       >
         Reset All Filters
       </button>
@@ -189,17 +189,17 @@ export default function ShopPage() {
 
   return (
     <PageTransition>
-      <main className="bg-[#F5F1EA] text-[#111111] pt-32 sm:pt-40 pb-24">
+      <main className="bg-[#FAF7F2] text-[#0B0A09] pt-32 sm:pt-40 pb-24">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
           {/* Header */}
           <div className="pb-10 hairline-b flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <p className="section-label text-[#8E8A84] mb-3">ROASTED TWICE A WEEK · 100% ARABICA</p>
+              <p className="section-label text-[#7A7268] mb-3">ROASTED TWICE A WEEK · 100% ARABICA</p>
               <h1 className="font-editorial font-light text-[clamp(2.6rem,6vw,5.2rem)] leading-[0.98] tracking-[-0.025em]">
                 The Roaster&apos;s <em className="italic">Shop</em>.
               </h1>
             </div>
-            <p className="text-sm text-[#8E8A84] max-w-md">
+            <p className="text-sm text-[#7A7268] max-w-md">
               Direct from 80+ Indian partner estates. Free delivery above ₹350 and Circle loyalty
               coins on every order.
             </p>
@@ -216,20 +216,20 @@ export default function ShopPage() {
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 Filters
               </button>
-              <span className="mono-data text-[11px] text-[#8E8A84]">
+              <span className="mono-data text-[11px] text-[#7A7268]">
                 {filteredProducts.length} {filteredProducts.length === 1 ? 'COFFEE' : 'COFFEES'}
               </span>
             </div>
 
             <div className="flex items-center gap-2">
-              <label htmlFor="shop-sort" className="mono-data text-[10px] text-[#8E8A84] hidden sm:inline">
+              <label htmlFor="shop-sort" className="mono-data text-[10px] text-[#7A7268] hidden sm:inline">
                 SORT
               </label>
               <select
                 id="shop-sort"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-transparent hairline-all rounded-[3px] px-3 py-2 text-xs focus:outline-none focus:border-[#1F3FA8]"
+                className="bg-transparent hairline-all rounded-[3px] px-3 py-2 text-xs focus:outline-none focus:border-[#1B45C8]"
               >
                 <option value="featured">Featured</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -253,9 +253,9 @@ export default function ShopPage() {
                   ))}
                 </div>
               ) : (
-                <div className="py-20 text-center hairline-all rounded-[4px] bg-[#E8E0D2]/40">
+                <div className="py-20 text-center hairline-all rounded-[4px] bg-[#EFE9DF]/40">
                   <p className="font-editorial text-3xl mb-2">No coffees match these filters.</p>
-                  <p className="text-sm text-[#8E8A84] mb-6">
+                  <p className="text-sm text-[#7A7268] mb-6">
                     Try clearing a note or roast filter to explore the rest of our shelf.
                   </p>
                   <button
@@ -274,12 +274,12 @@ export default function ShopPage() {
         {/* Mobile Filters Drawer */}
         {mobileFiltersOpen && (
           <div
-            className="fixed inset-0 z-[90] bg-[#111111]/60 flex justify-end lg:hidden"
+            className="fixed inset-0 z-[90] bg-[#0B0A09]/60 flex justify-end lg:hidden"
             onClick={() => setMobileFiltersOpen(false)}
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xs bg-[#F5F1EA] h-full p-6 overflow-y-auto"
+              className="w-full max-w-xs bg-[#FAF7F2] h-full p-6 overflow-y-auto"
             >
               <div className="flex items-center justify-between pb-4 mb-6 hairline-b">
                 <p className="section-label">FILTERS</p>

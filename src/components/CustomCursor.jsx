@@ -63,8 +63,8 @@ export default function CustomCursor() {
       <div
         className={`flex items-center justify-center rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           hasLabel
-            ? 'px-3.5 h-8 bg-[#1F3FA8] text-[#F5F1EA] mono-data text-[10px] tracking-[0.16em]'
-            : 'w-2.5 h-2.5 bg-[#1F3FA8]/90 ring-1 ring-[#F5F1EA]/60'
+            ? 'px-3.5 h-8 bg-[#1B45C8] text-[#FAF7F2] mono-data text-[10px] tracking-[0.16em]'
+            : 'w-2.5 h-2.5 bg-[#1B45C8]/90 ring-1 ring-[#FAF7F2]/60'
         }`}
       >
         {hasLabel ? label : null}

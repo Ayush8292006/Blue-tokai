@@ -29,7 +29,7 @@ export default function QuickViewModal() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={() => setQuickViewProduct(null)}
-          className="fixed inset-0 z-[96] bg-[#111111]/65 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[96] bg-[#0B0A09]/65 backdrop-blur-xs flex items-center justify-center p-4"
         >
           <motion.div
             initial={{ y: 24, opacity: 0 }}
@@ -37,9 +37,9 @@ export default function QuickViewModal() {
             exit={{ y: 16, opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-3xl bg-[#F5F1EA] text-[#111111] rounded-[4px] overflow-hidden grid grid-cols-1 md:grid-cols-12 hairline-all max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-3xl bg-[#FAF7F2] text-[#0B0A09] rounded-[4px] overflow-hidden grid grid-cols-1 md:grid-cols-12 hairline-all max-h-[90vh] overflow-y-auto"
           >
-            <div className="md:col-span-5 bg-[#E8E0D2] aspect-[4/5] md:aspect-auto">
+            <div className="md:col-span-5 bg-[#EFE9DF] aspect-[4/5] md:aspect-auto">
               <img
                 src={product.image}
                 alt={product.name}
@@ -51,7 +51,7 @@ export default function QuickViewModal() {
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="section-label text-[#8E8A84] mb-1.5">
+                    <p className="section-label text-[#7A7268] mb-1.5">
                       {product.category} · {product.unit}
                     </p>
                     <h3 className="font-editorial text-2xl sm:text-3xl leading-tight">
@@ -73,13 +73,13 @@ export default function QuickViewModal() {
                   <span className="font-editorial text-2xl">{product.priceDisplay}</span>
                 </div>
 
-                <p className="text-sm text-[#111111]/80 leading-relaxed mt-4">{product.summary}</p>
+                <p className="text-sm text-[#0B0A09]/80 leading-relaxed mt-4">{product.summary}</p>
 
                 <div className="flex flex-wrap gap-1.5 mt-4">
                   {product.notes.map((note) => (
                     <span
                       key={note}
-                      className="mono-data text-[10px] px-2.5 py-1 bg-[#E8E0D2] text-[#111111] rounded-[2px]"
+                      className="mono-data text-[10px] px-2.5 py-1 bg-[#EFE9DF] text-[#0B0A09] rounded-[2px]"
                     >
                       {note}
                     </span>
@@ -88,7 +88,7 @@ export default function QuickViewModal() {
 
                 {product.hasGrind && (
                   <div className="mt-5">
-                    <p className="mono-data text-[10px] text-[#8E8A84] mb-2">GRIND SIZE</p>
+                    <p className="mono-data text-[10px] text-[#7A7268] mb-2">GRIND SIZE</p>
                     <div className="flex flex-wrap gap-1.5">
                       {GRIND_OPTIONS.slice(0, 4).map((opt) => (
                         <button
@@ -97,8 +97,8 @@ export default function QuickViewModal() {
                           onClick={() => setGrind(opt.label)}
                           className={`text-xs px-3 py-1.5 rounded-[2px] border transition-colors ${
                             grind === opt.label
-                              ? 'bg-[#111111] text-[#F5F1EA] border-[#111111]'
-                              : 'border-[#111111]/20 hover:border-[#1F3FA8]'
+                              ? 'bg-[#0B0A09] text-[#FAF7F2] border-[#0B0A09]'
+                              : 'border-[#0B0A09]/20 hover:border-[#1B45C8]'
                           }`}
                         >
                           {opt.label}

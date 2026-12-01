@@ -16,7 +16,7 @@ export default function Header() {
 
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [activeMega, setActiveMega] = useState(null); // 'shop' | 'learn' | null
+  const [activeMega, setActiveMega] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState(null);
   const [accountOpen, setAccountOpen] = useState(false);
@@ -71,8 +71,9 @@ export default function Header() {
         }`}
       >
         {/* 1. Announcement Bar */}
-        <div className="bg-[#111111] text-[#F5F1EA] h-9 px-4 flex items-center justify-center border-b border-[#F5F1EA]/10">
-          <p className="mono-data text-[10px] sm:text-[11px] tracking-[0.16em] text-center truncate">
+        <div className="bg-[#0B0A09] text-[#FAF7F2] h-9 px-4 flex items-center justify-center border-b border-[#C89B5E]/25">
+          <p className="mono-data text-[10px] sm:text-[11px] tracking-[0.18em] text-center truncate">
+            <span className="text-[#C89B5E] mr-2">●</span>
             {BRAND_COPY.announcement}
           </p>
         </div>
@@ -81,11 +82,11 @@ export default function Header() {
         <div
           className={`transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             overDarkHero
-              ? 'bg-transparent text-[#F5F1EA]'
-              : 'bg-[#F5F1EA]/95 backdrop-blur-sm text-[#111111] hairline-b'
+              ? 'bg-[#0B0A09]/25 backdrop-blur-[2px] text-[#FAF7F2] border-b border-[#FAF7F2]/10'
+              : 'bg-[#FAF7F2]/94 backdrop-blur-md text-[#0B0A09] hairline-b'
           }`}
         >
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-[72px] grid grid-cols-3 items-center">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-[74px] grid grid-cols-3 items-center">
             {/* Left navigation */}
             <nav aria-label="Primary" className="flex items-center gap-6 lg:gap-8">
               <button
@@ -97,35 +98,35 @@ export default function Header() {
                 <Menu className="w-5 h-5" strokeWidth={1.6} />
               </button>
 
-              <div className="hidden lg:flex items-center gap-7 text-[13px] tracking-[0.06em] uppercase font-medium">
+              <div className="hidden lg:flex items-center gap-8 text-[12px] tracking-[0.12em] uppercase font-medium">
                 <button
                   type="button"
                   onMouseEnter={() => setActiveMega('shop')}
                   onClick={() => setActiveMega(activeMega === 'shop' ? null : 'shop')}
-                  className="inline-flex items-center gap-1.5 py-2 link-draw"
+                  className="inline-flex items-center gap-1.5 py-2 link-draw whitespace-nowrap"
                   aria-expanded={activeMega === 'shop'}
                 >
                   Shop
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                      activeMega === 'shop' ? 'rotate-180' : ''
+                      activeMega === 'shop' ? 'rotate-180 text-[#C89B5E]' : ''
                     }`}
                   />
                 </button>
-                <Link to="/farms" className="py-2 link-draw">
+                <Link to="/farms" className="py-2 link-draw whitespace-nowrap">
                   Farms
                 </Link>
                 <button
                   type="button"
                   onMouseEnter={() => setActiveMega('learn')}
                   onClick={() => setActiveMega(activeMega === 'learn' ? null : 'learn')}
-                  className="inline-flex items-center gap-1.5 py-2 link-draw"
+                  className="inline-flex items-center gap-1.5 py-2 link-draw whitespace-nowrap"
                   aria-expanded={activeMega === 'learn'}
                 >
                   Learn
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                      activeMega === 'learn' ? 'rotate-180' : ''
+                      activeMega === 'learn' ? 'rotate-180 text-[#C89B5E]' : ''
                     }`}
                   />
                 </button>
@@ -153,7 +154,7 @@ export default function Header() {
             <div className="flex items-center justify-end gap-2 sm:gap-5">
               <Link
                 to="/visit"
-                className="hidden lg:inline-flex whitespace-nowrap text-[13px] tracking-[0.06em] uppercase font-medium py-2 link-draw"
+                className="hidden lg:inline-flex whitespace-nowrap text-[12px] tracking-[0.12em] uppercase font-medium py-2 link-draw"
               >
                 Visit Us
               </Link>
@@ -161,7 +162,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search coffee"
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-[#1F3FA8] transition-colors"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-[#1B45C8] transition-colors"
               >
                 <Search className="w-[18px] h-[18px]" strokeWidth={1.6} />
               </button>
@@ -169,7 +170,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setAccountOpen(true)}
                 aria-label="Circle Account"
-                className="hidden sm:flex min-w-[44px] min-h-[44px] items-center justify-center hover:text-[#1F3FA8] transition-colors"
+                className="hidden sm:flex min-w-[44px] min-h-[44px] items-center justify-center hover:text-[#1B45C8] transition-colors"
               >
                 <User className="w-[18px] h-[18px]" strokeWidth={1.6} />
               </button>
@@ -177,7 +178,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setDrawerOpen(true)}
                 aria-label={`Open cart, ${count} items`}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center gap-1.5 hover:text-[#1F3FA8] transition-colors relative"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center gap-1.5 hover:text-[#1B45C8] transition-colors relative"
               >
                 <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.6} />
                 <motion.span
@@ -185,10 +186,10 @@ export default function Header() {
                   initial={{ scale: 1.4 }}
                   animate={{ scale: 1 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className={`mono-data text-[10px] min-w-[18px] h-[18px] px-1 rounded-[2px] flex items-center justify-center ${
+                  className={`mono-data text-[10px] min-w-[18px] h-[18px] px-1 rounded-[3px] flex items-center justify-center font-medium ${
                     overDarkHero
-                      ? 'bg-[#F5F1EA] text-[#111111]'
-                      : 'bg-[#1F3FA8] text-[#F5F1EA]'
+                      ? 'bg-[#C89B5E] text-[#0B0A09]'
+                      : 'bg-[#1B45C8] text-[#FAF7F2]'
                   }`}
                 >
                   {count}
@@ -206,20 +207,20 @@ export default function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              className="hidden lg:block bg-[#F5F1EA] text-[#111111] hairline-b"
+              className="hidden lg:block bg-[#FAF7F2] text-[#0B0A09] hairline-b"
             >
               <div className="max-w-[1440px] mx-auto px-8 py-10">
                 {activeMega === 'shop' ? (
                   <div className="grid grid-cols-12 gap-8">
                     <div className="col-span-3 hairline-r pr-6">
-                      <p className="section-label text-[#8E8A84] mb-4">Roasted Coffee</p>
+                      <p className="section-label text-[#C89B5E] mb-4">Roasted Coffee</p>
                       <ul className="space-y-2.5 text-[15px]">
                         {BRAND_COPY.megaMenu.roastedCoffee.map((item) => (
                           <li key={item.label}>
                             <Link
                               to={item.to}
                               onClick={() => setActiveMega(null)}
-                              className="link-draw hover:text-[#1F3FA8] transition-colors"
+                              className="link-draw hover:text-[#1B45C8] transition-colors"
                             >
                               {item.label}
                             </Link>
@@ -228,14 +229,14 @@ export default function Header() {
                       </ul>
                     </div>
                     <div className="col-span-3 hairline-r pr-6">
-                      <p className="section-label text-[#8E8A84] mb-4">Offers &amp; More</p>
+                      <p className="section-label text-[#C89B5E] mb-4">Offers &amp; More</p>
                       <ul className="space-y-2.5 text-[15px]">
                         {BRAND_COPY.megaMenu.offersAndMore.map((item) => (
                           <li key={item.label}>
                             <Link
                               to={item.to}
                               onClick={() => setActiveMega(null)}
-                              className="link-draw hover:text-[#1F3FA8] transition-colors"
+                              className="link-draw hover:text-[#1B45C8] transition-colors"
                             >
                               {item.label}
                             </Link>
@@ -245,11 +246,11 @@ export default function Header() {
                     </div>
                     <div className="col-span-6">
                       <div className="flex items-center justify-between mb-4">
-                        <p className="section-label text-[#8E8A84]">From the Roaster&apos;s Shelf</p>
+                        <p className="section-label text-[#7A7268]">From the Roaster&apos;s Shelf</p>
                         <Link
                           to="/shop"
                           onClick={() => setActiveMega(null)}
-                          className="mono-data text-[11px] text-[#1F3FA8] inline-flex items-center gap-1.5 link-draw"
+                          className="mono-data text-[11px] text-[#1B45C8] inline-flex items-center gap-1.5 link-draw"
                         >
                           Shop All <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
@@ -260,9 +261,9 @@ export default function Header() {
                             key={prod.name}
                             to={prod.to}
                             onClick={() => setActiveMega(null)}
-                            className="group block"
+                            className="group block bg-white p-2.5 rounded-[5px] border border-[#0B0A09]/10 hover:border-[#1B45C8]/40 transition-colors"
                           >
-                            <div className="aspect-[4/5] bg-[#E8E0D2] rounded-[4px] overflow-hidden mb-2.5">
+                            <div className="aspect-[4/4.6] bg-[#EFE9DF] rounded-[3px] overflow-hidden mb-2.5">
                               <img
                                 src={prod.image}
                                 alt={prod.name}
@@ -270,10 +271,10 @@ export default function Header() {
                                 className="w-full h-full object-cover photo-grade photo-grade-zoom"
                               />
                             </div>
-                            <p className="text-sm font-medium leading-snug group-hover:text-[#1F3FA8] transition-colors">
+                            <p className="text-sm font-medium leading-snug group-hover:text-[#1B45C8] transition-colors">
                               {prod.name}
                             </p>
-                            <p className="mono-data text-[11px] text-[#8E8A84] mt-0.5">
+                            <p className="mono-data text-[11px] text-[#C89B5E] mt-0.5">
                               {prod.price}
                             </p>
                           </Link>
@@ -284,14 +285,14 @@ export default function Header() {
                 ) : (
                   <div className="grid grid-cols-12 gap-8 items-start">
                     <div className="col-span-4 hairline-r pr-8">
-                      <p className="section-label text-[#8E8A84] mb-4">Learn &amp; Origins</p>
+                      <p className="section-label text-[#C89B5E] mb-4">Learn &amp; Origins</p>
                       <ul className="space-y-3 text-base">
                         {BRAND_COPY.megaMenu.learn.map((item) => (
                           <li key={item.label}>
                             <Link
                               to={item.to}
                               onClick={() => setActiveMega(null)}
-                              className="link-draw hover:text-[#1F3FA8] transition-colors"
+                              className="link-draw hover:text-[#1B45C8] transition-colors"
                             >
                               {item.label}
                             </Link>
@@ -300,13 +301,13 @@ export default function Header() {
                       </ul>
                     </div>
                     <div className="col-span-4 hairline-r pr-8">
-                      <p className="section-label text-[#8E8A84] mb-4">About Blue Tokai</p>
+                      <p className="section-label text-[#C89B5E] mb-4">About Blue Tokai</p>
                       <ul className="space-y-3 text-base">
                         <li>
                           <Link
                             to="/about"
                             onClick={() => setActiveMega(null)}
-                            className="link-draw hover:text-[#1F3FA8]"
+                            className="link-draw hover:text-[#1B45C8]"
                           >
                             Our Story &amp; Beliefs
                           </Link>
@@ -315,7 +316,7 @@ export default function Header() {
                           <Link
                             to="/wholesale"
                             onClick={() => setActiveMega(null)}
-                            className="link-draw hover:text-[#1F3FA8]"
+                            className="link-draw hover:text-[#1B45C8]"
                           >
                             Corporate &amp; Wholesale
                           </Link>
@@ -324,19 +325,20 @@ export default function Header() {
                           <Link
                             to="/visit"
                             onClick={() => setActiveMega(null)}
-                            className="link-draw hover:text-[#1F3FA8]"
+                            className="link-draw hover:text-[#1B45C8]"
                           >
                             Gurgaon &amp; Bangalore Roasteries
                           </Link>
                         </li>
                       </ul>
                     </div>
-                    <div className="col-span-4">
-                      <PeacockEye className="w-8 h-6 text-[#1F3FA8] mb-3" />
+                    <div className="col-span-4 bg-[#0B0A09] text-[#FAF7F2] p-6 rounded-[5px]">
+                      <PeacockEye className="w-8 h-6 mb-3" stroke="#C89B5E" accent="#0A7B73" />
                       <p className="font-editorial text-2xl leading-snug mb-2">
-                        Every roasted batch is <em className="italic">cupped</em> before it ships.
+                        Every roasted batch is <em className="italic text-[#C89B5E]">cupped</em>{' '}
+                        before it ships.
                       </p>
-                      <p className="text-sm text-[#8E8A84] leading-relaxed">
+                      <p className="text-sm text-[#FAF7F2]/70 leading-relaxed">
                         Overseen by our Q-Grade certified Director of Coffee across our Gurgaon and
                         Bangalore roasteries.
                       </p>
@@ -349,7 +351,7 @@ export default function Header() {
         </AnimatePresence>
       </header>
 
-      {/* Full-Screen Mobile Menu (--ink) */}
+      {/* Full-Screen Mobile Menu (--ink obsidian) */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -357,7 +359,7 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[80] bg-[#111111] text-[#F5F1EA] flex flex-col overflow-y-auto"
+            className="fixed inset-0 z-[80] bg-[#0B0A09] text-[#FAF7F2] flex flex-col overflow-y-auto"
           >
             <div className="flex items-center justify-between px-5 h-16 hairline-dark-b shrink-0">
               <img
@@ -369,7 +371,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation menu"
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#F5F1EA]"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#FAF7F2]"
               >
                 <X className="w-6 h-6" strokeWidth={1.5} />
               </button>
@@ -377,7 +379,6 @@ export default function Header() {
 
             <div className="flex-1 px-6 py-8 flex flex-col justify-between gap-10">
               <nav className="space-y-1">
-                {/* Accordion: Shop */}
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -394,7 +395,7 @@ export default function Header() {
                     <span>Shop</span>
                     <ChevronDown
                       className={`w-6 h-6 transition-transform duration-300 ${
-                        mobileAccordion === 'shop' ? 'rotate-180 text-[#1F3FA8]' : 'text-[#8E8A84]'
+                        mobileAccordion === 'shop' ? 'rotate-180 text-[#C89B5E]' : 'text-[#7A7268]'
                       }`}
                     />
                   </button>
@@ -406,7 +407,7 @@ export default function Header() {
                         exit={{ height: 0, opacity: 0 }}
                         className="overflow-hidden"
                       >
-                        <div className="pt-3 pb-2 pl-2 grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm text-[#F5F1EA]/80">
+                        <div className="pt-3 pb-2 pl-2 grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm text-[#FAF7F2]/80">
                           {BRAND_COPY.megaMenu.roastedCoffee.map((item) => (
                             <Link
                               key={item.label}
@@ -443,14 +444,13 @@ export default function Header() {
                     <Link
                       to={link.to}
                       onClick={() => setMobileOpen(false)}
-                      className="block font-editorial text-4xl py-1 hover:italic transition-all"
+                      className="block font-editorial text-4xl py-1 hover:italic hover:text-[#C89B5E] transition-all"
                     >
                       {link.label}
                     </Link>
                   </motion.div>
                 ))}
 
-                {/* Accordion: Learn */}
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -467,9 +467,7 @@ export default function Header() {
                     <span>Learn</span>
                     <ChevronDown
                       className={`w-6 h-6 transition-transform duration-300 ${
-                        mobileAccordion === 'learn'
-                          ? 'rotate-180 text-[#0F6E6A]'
-                          : 'text-[#8E8A84]'
+                        mobileAccordion === 'learn' ? 'rotate-180 text-[#0A7B73]' : 'text-[#7A7268]'
                       }`}
                     />
                   </button>
@@ -481,7 +479,7 @@ export default function Header() {
                         exit={{ height: 0, opacity: 0 }}
                         className="overflow-hidden"
                       >
-                        <div className="pt-3 pb-2 pl-2 grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm text-[#F5F1EA]/80">
+                        <div className="pt-3 pb-2 pl-2 grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm text-[#FAF7F2]/80">
                           {BRAND_COPY.megaMenu.learn.map((item) => (
                             <Link
                               key={item.label}
@@ -499,11 +497,11 @@ export default function Header() {
                 </motion.div>
               </nav>
 
-              <div className="space-y-4">
-                <p className="mono-data text-[#8E8A84]">
+              <div className="space-y-3">
+                <p className="mono-data text-[#C89B5E]">
                   EST. 2013 · 80+ PARTNER FARMS · 100% ARABICA
                 </p>
-                <p className="text-sm text-[#F5F1EA]/70">{BRAND_COPY.company.email}</p>
+                <p className="text-sm text-[#FAF7F2]/70">{BRAND_COPY.company.email}</p>
               </div>
             </div>
           </motion.div>
@@ -517,7 +515,7 @@ export default function Header() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[85] bg-[#111111]/60 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 px-4"
+            className="fixed inset-0 z-[85] bg-[#0B0A09]/70 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 px-4"
             onClick={() => setSearchOpen(false)}
           >
             <motion.div
@@ -526,17 +524,17 @@ export default function Header() {
               exit={{ y: -16, opacity: 0 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl bg-[#F5F1EA] text-[#111111] rounded-[4px] p-6 sm:p-8 hairline-all"
+              className="w-full max-w-2xl bg-[#FAF7F2] text-[#0B0A09] rounded-[6px] p-6 sm:p-8 hairline-all"
             >
               <div className="flex items-center gap-3 pb-4 hairline-b">
-                <Search className="w-5 h-5 text-[#8E8A84]" />
+                <Search className="w-5 h-5 text-[#7A7268]" />
                 <input
                   type="text"
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search estates, roasts, cold brew, flavour notes..."
-                  className="w-full bg-transparent text-lg focus:outline-none placeholder:text-[#8E8A84]"
+                  className="w-full bg-transparent text-lg focus:outline-none placeholder:text-[#7A7268]"
                 />
                 <button
                   type="button"
@@ -549,10 +547,10 @@ export default function Header() {
               </div>
 
               <div className="mt-5">
-                <p className="section-label text-[#8E8A84] mb-3">
+                <p className="section-label text-[#C89B5E] mb-3">
                   {searchQuery ? 'Matching Coffees' : 'Roaster Picks'}
                 </p>
-                <div className="divide-y divide-[#111111]/10">
+                <div className="divide-y divide-[#0B0A09]/10">
                   {filteredSearch.length > 0 ? (
                     filteredSearch.map((prod) => (
                       <button
@@ -562,26 +560,26 @@ export default function Header() {
                           setSearchOpen(false);
                           navigate(`/product/${prod.slug}`);
                         }}
-                        className="w-full flex items-center gap-4 py-3 text-left hover:bg-[#E8E0D2]/60 px-2 rounded-[3px] transition-colors"
+                        className="w-full flex items-center gap-4 py-3 text-left hover:bg-[#EFE9DF] px-2 rounded-[4px] transition-colors"
                       >
                         <img
                           src={prod.image}
                           alt={prod.name}
-                          className="w-12 h-14 object-cover rounded-[2px] bg-[#E8E0D2] shrink-0"
+                          className="w-12 h-14 object-cover rounded-[3px] bg-[#EFE9DF] shrink-0"
                         />
                         <div className="flex-1 min-w-0">
                           <p className="font-medium text-sm sm:text-base truncate">{prod.name}</p>
-                          <p className="mono-data text-[10px] text-[#8E8A84] mt-0.5">
+                          <p className="mono-data text-[10px] text-[#7A7268] mt-0.5">
                             {prod.roastName} · {prod.notes.slice(0, 2).join(' · ')}
                           </p>
                         </div>
-                        <span className="mono-data text-xs text-[#111111]">
+                        <span className="mono-data text-xs text-[#1B45C8]">
                           {prod.priceDisplay}
                         </span>
                       </button>
                     ))
                   ) : (
-                    <p className="py-6 text-sm text-[#8E8A84]">
+                    <p className="py-6 text-sm text-[#7A7268]">
                       No coffees match &ldquo;{searchQuery}&rdquo;. Try Attikan, Cold Brew, or Drop.
                     </p>
                   )}
@@ -600,18 +598,18 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setAccountOpen(false)}
-            className="fixed inset-0 z-[85] bg-[#111111]/60 backdrop-blur-xs flex items-center justify-center p-4"
+            className="fixed inset-0 z-[85] bg-[#0B0A09]/70 backdrop-blur-xs flex items-center justify-center p-4"
           >
             <motion.div
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 12, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md bg-[#F5F1EA] text-[#111111] p-8 rounded-[4px] hairline-all"
+              className="w-full max-w-md bg-[#FAF7F2] text-[#0B0A09] p-8 rounded-[6px] hairline-all"
             >
               <div className="flex items-start justify-between mb-6">
                 <div>
-                  <p className="section-label text-[#1F3FA8] mb-1">CIRCLE LOYALTY</p>
+                  <p className="section-label text-[#C89B5E] mb-1">CIRCLE LOYALTY</p>
                   <h3 className="font-editorial text-2xl">Sign in to Blue Tokai</h3>
                 </div>
                 <button
@@ -623,7 +621,7 @@ export default function Header() {
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <p className="text-sm text-[#8E8A84] mb-6 leading-relaxed">
+              <p className="text-sm text-[#7A7268] mb-6 leading-relaxed">
                 Track twice-weekly roast dispatches, manage coffee subscriptions, and earn Circle
                 loyalty coins on every order.
               </p>
@@ -635,14 +633,14 @@ export default function Header() {
                 className="space-y-4"
               >
                 <div>
-                  <label className="mono-data text-[10px] text-[#8E8A84] block mb-1.5">
+                  <label className="mono-data text-[10px] text-[#7A7268] block mb-1.5">
                     Phone or Email
                   </label>
                   <input
                     type="text"
                     required
                     placeholder="you@example.com"
-                    className="w-full bg-transparent border-b border-[#111111]/25 py-2.5 text-sm focus:outline-none focus:border-[#1F3FA8]"
+                    className="w-full bg-transparent border-b border-[#0B0A09]/25 py-2.5 text-sm focus:outline-none focus:border-[#1B45C8]"
                   />
                 </div>
                 <button

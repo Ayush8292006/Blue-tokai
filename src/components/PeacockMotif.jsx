@@ -1,11 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-/**
- * Subtle architectural line-art peacock plume "eye" (ocellus) motif.
- * Never cartoonish — thin technical strokes in --tokai and --plume.
- */
-export function PeacockEye({ className = 'w-5 h-5', stroke = 'currentColor', accent = '#0F6E6A' }) {
+export function PeacockEye({ className = 'w-5 h-5', stroke = 'currentColor', accent = '#0A7B73' }) {
   return (
     <svg
       viewBox="0 0 36 24"
@@ -17,21 +13,18 @@ export function PeacockEye({ className = 'w-5 h-5', stroke = 'currentColor', acc
       <path
         d="M2 12C6.5 4.2 12.2 1.5 18 1.5C23.8 1.5 29.5 4.2 34 12C29.5 19.8 23.8 22.5 18 22.5C12.2 22.5 6.5 19.8 2 12Z"
         stroke={stroke}
-        strokeWidth="1.1"
+        strokeWidth="1.15"
       />
       <path
         d="M8.5 12C11.2 7.5 14.5 5.8 18 5.8C21.5 5.8 24.8 7.5 27.5 12C24.8 16.5 21.5 18.2 18 18.2C14.5 18.2 11.2 16.5 8.5 12Z"
         stroke={accent}
-        strokeWidth="1.1"
+        strokeWidth="1.15"
       />
       <circle cx="18" cy="12" r="2.6" fill={stroke} />
     </svg>
   );
 }
 
-/**
- * Roast level represented as 5 calibrated minimal dots.
- */
 export function RoastDots({ level = 3, max = 5, light = false, showLabel, roastName }) {
   return (
     <div className="inline-flex items-center gap-2" aria-label={`Roast level ${level} of ${max}`}>
@@ -44,18 +37,18 @@ export function RoastDots({ level = 3, max = 5, light = false, showLabel, roastN
               className={`block w-1.5 h-1.5 rounded-full transition-colors ${
                 filled
                   ? light
-                    ? 'bg-[#F5F1EA]'
+                    ? 'bg-[#C89B5E]'
                     : 'bg-[#6B4A35]'
                   : light
-                  ? 'border border-[#F5F1EA]/35'
-                  : 'border border-[#111111]/25'
+                  ? 'border border-[#FAF7F2]/30'
+                  : 'border border-[#0B0A09]/25'
               }`}
             />
           );
         })}
       </span>
       {showLabel && roastName && (
-        <span className={`mono-data text-[10px] ${light ? 'text-[#F5F1EA]/70' : 'text-[#8E8A84]'}`}>
+        <span className={`mono-data text-[10px] ${light ? 'text-[#FAF7F2]/70' : 'text-[#7A7268]'}`}>
           {roastName}
         </span>
       )}
@@ -63,9 +56,6 @@ export function RoastDots({ level = 3, max = 5, light = false, showLabel, roastN
   );
 }
 
-/**
- * Editorial button with text roll-up and left-to-right tokai fill wipe.
- */
 export function EditorialButton({
   children,
   to,
@@ -80,10 +70,12 @@ export function EditorialButton({
     variant === 'tokai'
       ? 'btn-editorial btn-tokai px-6 py-3.5 text-sm font-medium tracking-wide'
       : variant === 'tokai-dark'
-      ? 'btn-editorial btn-tokai btn-tokai-dark px-6 py-3.5 text-sm font-medium tracking-wide'
+      ? 'btn-editorial btn-tokai-dark px-6 py-3.5 text-sm font-medium tracking-wide'
+      : variant === 'crema'
+      ? 'btn-editorial btn-crema px-6 py-3.5 text-sm font-medium tracking-wide'
       : variant === 'outline-light'
-      ? 'btn-editorial border border-[#F5F1EA]/40 text-[#F5F1EA] hover:border-[#1F3FA8] px-6 py-3.5 text-sm font-medium tracking-wide'
-      : 'btn-editorial border border-[#111111]/25 text-[#111111] hover:text-[#F5F1EA] hover:border-[#1F3FA8] px-6 py-3.5 text-sm font-medium tracking-wide';
+      ? 'btn-editorial border border-[#FAF7F2]/35 text-[#FAF7F2] hover:border-[#1B45C8] px-6 py-3.5 text-sm font-medium tracking-wide'
+      : 'btn-editorial border border-[#0B0A09]/20 text-[#0B0A09] hover:text-[#FAF7F2] hover:border-[#1B45C8] px-6 py-3.5 text-sm font-medium tracking-wide';
 
   const inner = (
     <span className="btn-roll-wrap">

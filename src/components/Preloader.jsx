@@ -28,7 +28,7 @@ export default function Preloader() {
           initial={{ y: 0 }}
           exit={{ y: '-100%' }}
           transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[120] bg-[#111111] text-[#F5F1EA] flex flex-col items-center justify-center px-6"
+          className="fixed inset-0 z-[120] bg-[#0B0A09] text-[#FAF7F2] flex flex-col items-center justify-center px-6"
           aria-label="Loading Blue Tokai Coffee Roasters"
         >
           {/* Thin peacock-plume eye drawing in blue + teal */}
@@ -40,7 +40,7 @@ export default function Preloader() {
           >
             <motion.path
               d="M10 55C34 16 62 6 90 6C118 6 146 16 170 55C146 94 118 104 90 104C62 104 34 94 10 55Z"
-              stroke="#1F3FA8"
+              stroke="#1B45C8"
               strokeWidth="1.25"
               initial={{ pathLength: 0, opacity: 0.2 }}
               animate={{ pathLength: 1, opacity: 1 }}
@@ -48,7 +48,7 @@ export default function Preloader() {
             />
             <motion.path
               d="M42 55C56 31 73 22 90 22C107 22 124 31 138 55C124 79 107 88 90 88C73 88 56 79 42 55Z"
-              stroke="#0F6E6A"
+              stroke="#0A7B73"
               strokeWidth="1.25"
               initial={{ pathLength: 0, opacity: 0 }}
               animate={{ pathLength: 1, opacity: 1 }}
@@ -58,7 +58,7 @@ export default function Preloader() {
               cx="90"
               cy="55"
               r="11"
-              stroke="#F5F1EA"
+              stroke="#FAF7F2"
               strokeWidth="1"
               initial={{ scale: 0.4, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -68,7 +68,7 @@ export default function Preloader() {
               cx="90"
               cy="55"
               r="4"
-              fill="#1F3FA8"
+              fill="#1B45C8"
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ duration: 0.35, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
@@ -86,7 +86,7 @@ export default function Preloader() {
               alt="Blue Tokai Coffee Roasters"
               className="h-10 w-auto object-contain brightness-0 invert"
             />
-            <p className="section-label text-[#8E8A84] tracking-[0.26em]">
+            <p className="section-label text-[#7A7268] tracking-[0.26em]">
               EST. 2013 — NEW DELHI
             </p>
           </motion.div>

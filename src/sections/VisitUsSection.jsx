@@ -23,34 +23,34 @@ export default function VisitUsSection() {
   );
 
   return (
-    <section className="bg-[#F5F1EA] text-[#111111] py-20 sm:py-28">
+    <section className="bg-[#FAF7F2] text-[#0B0A09] py-20 sm:py-28">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 hairline-b">
           <div>
-            <p className="section-label text-[#8E8A84] mb-3">06 — VISIT US · GHAZIABAD &amp; NCR</p>
+            <p className="section-label text-[#C89B5E] mb-3">06 — VISIT US · GHAZIABAD &amp; NCR</p>
             <h2 className="font-editorial font-light text-[clamp(2.3rem,5vw,4.5rem)] leading-[1.03] tracking-[-0.02em]">
-              Your nearest <em className="italic">Blue Tokai</em>.
+              Your nearest <em className="italic text-[#1B45C8]">Blue Tokai</em>.
             </h2>
           </div>
           <Link
             to="/visit"
-            className="mono-data text-xs text-[#1F3FA8] inline-flex items-center gap-2 link-draw self-start md:self-end"
+            className="mono-data text-xs text-[#1B45C8] inline-flex items-center gap-2 link-draw self-start md:self-end"
           >
             All Cafes &amp; Roastery Tours <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* Featured RDC Ghaziabad Card */}
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-0 bg-[#E8E0D2] hairline-all rounded-[4px] overflow-hidden">
-          <div className="lg:col-span-6 relative aspect-[16/11] lg:aspect-auto bg-[#111111]">
+        {/* Featured RDC Ghaziabad Flagship Obsidian Card */}
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-0 bg-[#0B0A09] text-[#FAF7F2] border border-[#C89B5E]/30 rounded-[6px] overflow-hidden">
+          <div className="lg:col-span-6 relative aspect-[16/11] lg:aspect-auto bg-[#161311]">
             <img
               src={FEATURED_OUTLET.image}
               alt={FEATURED_OUTLET.name}
               loading="lazy"
               className="w-full h-full object-cover photo-grade"
             />
-            <span className="mono-data text-[10px] bg-[#111111]/88 text-[#F5F1EA] px-3 py-1.5 rounded-[2px] absolute top-4 left-4">
+            <span className="mono-data text-[10px] bg-[#0B0A09]/90 border border-[#C89B5E]/40 text-[#C89B5E] px-3 py-1.5 rounded-[3px] absolute top-4 left-4">
               FEATURED OUTLET · GHAZIABAD
             </span>
           </div>
@@ -58,18 +58,18 @@ export default function VisitUsSection() {
           <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between gap-8">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <span className="section-label text-[#6B4A35]">{FEATURED_OUTLET.type}</span>
+                <span className="section-label text-[#C89B5E]">{FEATURED_OUTLET.type}</span>
                 {/* Live IST Open Pill */}
                 <span
-                  className={`inline-flex items-center gap-2 mono-data text-[10px] px-2.5 py-1 rounded-[2px] ${
+                  className={`inline-flex items-center gap-2 mono-data text-[10px] px-2.5 py-1 rounded-[3px] ${
                     isOpen
-                      ? 'bg-[#0F6E6A]/15 text-[#0F6E6A]'
-                      : 'bg-[#111111]/10 text-[#111111]/70'
+                      ? 'bg-[#0A7B73]/25 text-[#5CE0D6] border border-[#0A7B73]/50'
+                      : 'bg-[#FAF7F2]/10 text-[#FAF7F2]/70'
                   }`}
                 >
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      isOpen ? 'bg-[#0F6E6A]' : 'bg-[#8E8A84]'
+                      isOpen ? 'bg-[#5CE0D6]' : 'bg-[#7A7268]'
                     }`}
                   />
                   {isOpen ? 'OPEN NOW' : 'CLOSED'} · {formattedTime}
@@ -81,32 +81,31 @@ export default function VisitUsSection() {
               </h3>
 
               <div className="flex flex-wrap items-center gap-4 text-sm mb-5">
-                <span className="inline-flex items-center gap-1.5 font-medium">
-                  <Star className="w-4 h-4 fill-[#1F3FA8] text-[#1F3FA8]" />
+                <span className="inline-flex items-center gap-1.5 font-medium text-[#C89B5E]">
+                  <Star className="w-4 h-4 fill-[#C89B5E] text-[#C89B5E]" />
                   {FEATURED_OUTLET.rating}★
-                  <span className="text-[#8E8A84] font-normal">
+                  <span className="text-[#FAF7F2]/65 font-normal">
                     ({FEATURED_OUTLET.reviews} reviews)
                   </span>
                 </span>
-                <span className="text-[#8E8A84]">·</span>
-                <span className="inline-flex items-center gap-1.5 text-[#111111]/80">
-                  <Clock className="w-4 h-4 text-[#6B4A35]" />
+                <span className="text-[#FAF7F2]/30">·</span>
+                <span className="inline-flex items-center gap-1.5 text-[#FAF7F2]/80">
+                  <Clock className="w-4 h-4 text-[#C89B5E]" />
                   {FEATURED_OUTLET.hours}
                 </span>
               </div>
 
-              <p className="text-sm sm:text-base text-[#111111]/80 leading-relaxed mb-6">
+              <p className="text-sm sm:text-base text-[#FAF7F2]/78 leading-relaxed mb-6">
                 {FEATURED_OUTLET.address}
               </p>
 
-              {/* Cafe Menu Highlights */}
-              <div className="pt-5 hairline-t">
-                <p className="mono-data text-[10px] text-[#8E8A84] mb-2.5">ON THE CAFE MENU</p>
+              <div className="pt-5 hairline-dark-t">
+                <p className="mono-data text-[10px] text-[#C89B5E] mb-2.5">ON THE CAFE MENU</p>
                 <div className="flex flex-wrap gap-1.5">
                   {BRAND_COPY.cafeMenuHighlights.map((item) => (
                     <span
                       key={item}
-                      className="mono-data text-[10px] px-2.5 py-1 bg-[#F5F1EA] text-[#111111] rounded-[2px]"
+                      className="mono-data text-[10px] px-2.5 py-1 bg-[#161311] border border-[#FAF7F2]/15 text-[#FAF7F2]/90 rounded-[3px]"
                     >
                       {item}
                     </span>
@@ -115,10 +114,10 @@ export default function VisitUsSection() {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 pt-4 hairline-t">
+            <div className="flex flex-wrap gap-3 pt-4 hairline-dark-t">
               <a
                 href={FEATURED_OUTLET.telHref}
-                className="btn-editorial btn-tokai px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2 min-h-[44px]"
+                className="btn-editorial btn-tokai-dark px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2 min-h-[44px]"
               >
                 <Phone className="w-4 h-4" />
                 <span>Call {FEATURED_OUTLET.phone}</span>
@@ -127,7 +126,7 @@ export default function VisitUsSection() {
                 href={FEATURED_OUTLET.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-editorial border border-[#111111]/25 text-[#111111] hover:text-[#F5F1EA] hover:border-[#1F3FA8] px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2 min-h-[44px]"
+                className="btn-editorial border border-[#FAF7F2]/30 text-[#FAF7F2] hover:border-[#1B45C8] px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2 min-h-[44px]"
               >
                 <Navigation className="w-4 h-4" />
                 <span>Directions</span>
@@ -140,17 +139,17 @@ export default function VisitUsSection() {
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-              <p className="section-label text-[#8E8A84]">NEARBY OUTLETS</p>
+              <p className="section-label text-[#7A7268]">NEARBY OUTLETS</p>
               <div className="flex flex-wrap gap-1.5">
                 {OUTLET_CITIES.map((city) => (
                   <button
                     key={city}
                     type="button"
                     onClick={() => setCityFilter(city)}
-                    className={`mono-data text-[10px] px-3 py-1.5 rounded-[2px] border transition-colors ${
+                    className={`mono-data text-[10px] px-3 py-1.5 rounded-[3px] border transition-colors ${
                       cityFilter === city
-                        ? 'bg-[#111111] text-[#F5F1EA] border-[#111111]'
-                        : 'border-[#111111]/20 hover:border-[#1F3FA8]'
+                        ? 'bg-[#1B45C8] text-[#FAF7F2] border-[#1B45C8]'
+                        : 'bg-white border-[#0B0A09]/15 hover:border-[#1B45C8]'
                     }`}
                   >
                     {city}
@@ -159,7 +158,7 @@ export default function VisitUsSection() {
               </div>
             </div>
 
-            <div className="divide-y divide-[#111111]/15 hairline-t hairline-b">
+            <div className="space-y-2.5">
               {filteredNearby.map((outlet) => {
                 const isSelected = hoveredOutlet?.id === outlet.id;
                 return (
@@ -167,22 +166,24 @@ export default function VisitUsSection() {
                     key={outlet.id}
                     onMouseEnter={() => setHoveredOutlet(outlet)}
                     onClick={() => setHoveredOutlet(outlet)}
-                    className={`py-5 px-3 -mx-3 rounded-[3px] cursor-pointer transition-colors ${
-                      isSelected ? 'bg-[#E8E0D2]/70' : 'hover:bg-[#E8E0D2]/40'
+                    className={`p-5 rounded-[6px] border cursor-pointer transition-all ${
+                      isSelected
+                        ? 'bg-white border-[#1B45C8]/50'
+                        : 'bg-white/60 border-[#0B0A09]/10 hover:bg-white'
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div>
-                        <span className="mono-data text-[10px] text-[#0F6E6A]">{outlet.city}</span>
-                        <h4 className="font-editorial text-xl sm:text-2xl mt-0.5">
+                        <span className="mono-data text-[10px] text-[#0A7B73]">{outlet.city}</span>
+                        <h4 className="font-editorial text-xl sm:text-2xl mt-0.5 text-[#0B0A09]">
                           {outlet.shortName}
                         </h4>
-                        <p className="text-xs sm:text-sm text-[#8E8A84] mt-1">{outlet.address}</p>
+                        <p className="text-xs sm:text-sm text-[#7A7268] mt-1">{outlet.address}</p>
                       </div>
                       <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-2 sm:pt-0 shrink-0">
                         <a
                           href={outlet.telHref}
-                          className="mono-data text-[11px] text-[#111111] hover:text-[#1F3FA8]"
+                          className="mono-data text-[11px] text-[#0B0A09] hover:text-[#1B45C8]"
                         >
                           {outlet.phone}
                         </a>
@@ -190,7 +191,7 @@ export default function VisitUsSection() {
                           href={outlet.mapsUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="mono-data text-[10px] text-[#1F3FA8] link-draw"
+                          className="mono-data text-[10px] text-[#1B45C8] link-draw"
                         >
                           Directions →
                         </a>
@@ -204,7 +205,7 @@ export default function VisitUsSection() {
 
           {/* Photo Crossfade Preview on Desktop */}
           <div className="lg:col-span-5 hidden lg:block">
-            <div className="relative aspect-[4/3.4] rounded-[4px] overflow-hidden bg-[#111111]">
+            <div className="relative aspect-[4/3.4] rounded-[6px] overflow-hidden bg-[#0B0A09] border border-[#0B0A09]/10">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={hoveredOutlet?.id}
@@ -217,8 +218,8 @@ export default function VisitUsSection() {
                   className="absolute inset-0 w-full h-full object-cover photo-grade"
                 />
               </AnimatePresence>
-              <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#111111]/85 via-[#111111]/40 to-transparent text-[#F5F1EA]">
-                <p className="mono-data text-[10px] text-[#F5F1EA]/70">{hoveredOutlet?.hours}</p>
+              <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#0B0A09]/90 via-[#0B0A09]/45 to-transparent text-[#FAF7F2]">
+                <p className="mono-data text-[10px] text-[#C89B5E]">{hoveredOutlet?.hours}</p>
                 <p className="font-editorial text-2xl mt-0.5">{hoveredOutlet?.shortName}</p>
               </div>
             </div>
