@@ -377,7 +377,27 @@ export default function Header() {
               </button>
             </div>
 
-            <div className="flex-1 px-6 py-8 flex flex-col justify-between gap-10">
+            <div className="flex-1 px-6 py-6 flex flex-col justify-between gap-8">
+              {/* Mobile 1-Tap Quick Actions */}
+              <div className="grid grid-cols-2 gap-2.5">
+                <Link
+                  to="/shop"
+                  onClick={() => setMobileOpen(false)}
+                  className="bg-[#1B45C8] text-[#FAF7F2] rounded-[5px] p-3.5 flex flex-col justify-between min-h-[76px]"
+                >
+                  <span className="mono-data text-[9px] text-[#FAF7F2]/75">FRESH ROAST</span>
+                  <span className="font-editorial text-lg leading-tight">Shop Coffee →</span>
+                </Link>
+                <Link
+                  to="/visit"
+                  onClick={() => setMobileOpen(false)}
+                  className="bg-[#161311] border border-[#C89B5E]/35 text-[#FAF7F2] rounded-[5px] p-3.5 flex flex-col justify-between min-h-[76px]"
+                >
+                  <span className="mono-data text-[9px] text-[#C89B5E]">GHAZIABAD · NCR</span>
+                  <span className="font-editorial text-lg leading-tight">Find a Cafe →</span>
+                </Link>
+              </div>
+
               <nav className="space-y-1">
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}

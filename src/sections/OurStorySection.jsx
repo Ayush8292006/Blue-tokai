@@ -9,20 +9,20 @@ const revealTransition = { duration: 0.9, ease: [0.22, 1, 0.36, 1] };
 
 export default function OurStorySection() {
   return (
-    <section className="bg-[#FAF7F2] text-[#0B0A09] py-20 sm:py-32">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <section className="bg-[#FAF7F2] text-[#0B0A09] py-14 sm:py-28">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Sticky Left Column: Monumental Crema-Gold "2013" + Framed Photo */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <p className="section-label text-[#C89B5E] mb-4">04 — OUR STORY</p>
+            <p className="section-label text-[#C89B5E] mb-3 sm:mb-4">04 — OUR STORY</p>
             <div className="relative">
               <p
-                className="font-editorial font-light text-[clamp(4.5rem,11vw,9.5rem)] leading-[0.82] tracking-[-0.04em] text-[#C89B5E] select-none"
+                className="font-editorial font-light text-[clamp(4rem,13vw,9.5rem)] leading-[0.82] tracking-[-0.04em] text-[#C89B5E] select-none"
                 aria-hidden="true"
               >
                 2013
               </p>
-              <div className="-mt-4 sm:-mt-6 ml-6 sm:ml-12 aspect-[4/4.6] rounded-[6px] overflow-hidden bg-[#161311] border border-[#0B0A09]/10 relative z-10">
+              <div className="-mt-3 sm:-mt-6 sm:ml-12 aspect-[16/11] sm:aspect-[4/4.6] rounded-[6px] overflow-hidden bg-[#161311] border border-[#0B0A09]/10 relative z-10">
                 <img
                   src={PHOTOGRAPHY.storyRoast}
                   alt="Small-batch roasted coffee beans and espresso craft"
@@ -30,7 +30,7 @@ export default function OurStorySection() {
                   className="w-full h-full object-cover photo-grade"
                 />
               </div>
-              <div className="ml-6 sm:ml-12 mt-3 flex items-center justify-between mono-data text-[10px] text-[#7A7268]">
+              <div className="sm:ml-12 mt-3 flex items-center justify-between mono-data text-[10px] text-[#7A7268]">
                 <span>NEW DELHI · 1 KG ROASTER</span>
                 <span className="text-[#1B45C8]">→ 80+ PARTNER FARMS</span>
               </div>

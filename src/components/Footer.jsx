@@ -16,7 +16,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#0B0A09] text-[#FAF7F2] pt-20 sm:pt-28 pb-10 overflow-hidden border-t border-[#C89B5E]/25">
+    <footer className="bg-[#0B0A09] text-[#FAF7F2] pt-16 sm:pt-28 pb-28 md:pb-10 overflow-hidden border-t border-[#C89B5E]/25">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
         {/* Newsletter editorial band */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 sm:pb-20 hairline-dark-b items-end">
@@ -54,7 +54,7 @@ export default function Footer() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"
-                    className="w-full bg-transparent border-b border-[#FAF7F2]/30 focus:border-[#C89B5E] py-3 text-sm text-[#FAF7F2] placeholder:text-[#7A7268] focus:outline-none transition-colors"
+                    className="w-full bg-transparent border-b border-[#FAF7F2]/30 focus:border-[#C89B5E] py-3 text-base sm:text-sm text-[#FAF7F2] placeholder:text-[#7A7268] focus:outline-none transition-colors"
                   />
                 </div>
                 <button
@@ -201,12 +201,21 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 text-xs text-[#7A7268]">
+        {/* Bottom Copyright + Back to Top */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 text-xs text-[#7A7268] text-center sm:text-left">
           <p>{BRAND_COPY.company.copyright}</p>
-          <p className="mono-data text-[10px]">
-            {BRAND_COPY.company.handle} · TRANSPARENCY · TRACEABILITY · QUALITY
-          </p>
+          <div className="flex items-center gap-4">
+            <p className="mono-data text-[10px] hidden sm:block">
+              {BRAND_COPY.company.handle} · TRANSPARENCY · TRACEABILITY · QUALITY
+            </p>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="mono-data text-[10px] px-3 py-1.5 rounded-[3px] border border-[#FAF7F2]/20 text-[#C89B5E] hover:border-[#C89B5E] transition-colors"
+            >
+              Back to Top ↑
+            </button>
+          </div>
         </div>
       </div>
     </footer>

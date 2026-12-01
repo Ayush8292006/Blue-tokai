@@ -114,21 +114,21 @@ export default function VisitUsSection() {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 pt-4 hairline-dark-t">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 pt-4 hairline-dark-t">
               <a
                 href={FEATURED_OUTLET.telHref}
-                className="btn-editorial btn-tokai-dark px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2 min-h-[44px]"
+                className="btn-editorial btn-tokai-dark px-3 sm:px-6 py-3.5 text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[46px] whitespace-nowrap"
               >
-                <Phone className="w-4 h-4" />
-                <span>Call {FEATURED_OUTLET.phone}</span>
+                <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span>Call Cafe</span>
               </a>
               <a
                 href={FEATURED_OUTLET.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-editorial border border-[#FAF7F2]/30 text-[#FAF7F2] hover:border-[#1B45C8] px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2 min-h-[44px]"
+                className="btn-editorial border border-[#FAF7F2]/30 text-[#FAF7F2] hover:border-[#1B45C8] px-3 sm:px-6 py-3.5 text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[46px] whitespace-nowrap"
               >
-                <Navigation className="w-4 h-4" />
+                <Navigation className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 <span>Directions</span>
               </a>
             </div>
@@ -166,35 +166,49 @@ export default function VisitUsSection() {
                     key={outlet.id}
                     onMouseEnter={() => setHoveredOutlet(outlet)}
                     onClick={() => setHoveredOutlet(outlet)}
-                    className={`p-5 rounded-[6px] border cursor-pointer transition-all ${
+                    className={`p-4 sm:p-5 rounded-[6px] border cursor-pointer transition-all ${
                       isSelected
                         ? 'bg-white border-[#1B45C8]/50'
                         : 'bg-white/60 border-[#0B0A09]/10 hover:bg-white'
                     }`}
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <div>
-                        <span className="mono-data text-[10px] text-[#0A7B73]">{outlet.city}</span>
-                        <h4 className="font-editorial text-xl sm:text-2xl mt-0.5 text-[#0B0A09]">
-                          {outlet.shortName}
-                        </h4>
-                        <p className="text-xs sm:text-sm text-[#7A7268] mt-1">{outlet.address}</p>
+                    <div className="flex items-start gap-3.5 sm:gap-4">
+                      {/* Compact real cafe thumbnail on mobile/tablet */}
+                      <div className="lg:hidden w-16 h-16 rounded-[4px] overflow-hidden bg-[#EFE9DF] shrink-0 mt-0.5">
+                        <img
+                          src={outlet.image}
+                          alt={outlet.shortName}
+                          loading="lazy"
+                          className="w-full h-full object-cover photo-grade"
+                        />
                       </div>
-                      <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-2 sm:pt-0 shrink-0">
-                        <a
-                          href={outlet.telHref}
-                          className="mono-data text-[11px] text-[#0B0A09] hover:text-[#1B45C8]"
-                        >
-                          {outlet.phone}
-                        </a>
-                        <a
-                          href={outlet.mapsUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="mono-data text-[10px] text-[#1B45C8] link-draw"
-                        >
-                          Directions →
-                        </a>
+
+                      <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <span className="mono-data text-[10px] text-[#0A7B73]">{outlet.city}</span>
+                          <h4 className="font-editorial text-lg sm:text-2xl mt-0.5 text-[#0B0A09] leading-snug">
+                            {outlet.shortName}
+                          </h4>
+                          <p className="text-xs sm:text-sm text-[#7A7268] mt-0.5 line-clamp-2">
+                            {outlet.address}
+                          </p>
+                        </div>
+                        <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-2 sm:pt-0 shrink-0">
+                          <a
+                            href={outlet.telHref}
+                            className="mono-data text-[10px] sm:text-[11px] text-[#0B0A09] hover:text-[#1B45C8] whitespace-nowrap"
+                          >
+                            {outlet.phone}
+                          </a>
+                          <a
+                            href={outlet.mapsUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="mono-data text-[10px] text-[#1B45C8] link-draw whitespace-nowrap"
+                          >
+                            Directions →
+                          </a>
+                        </div>
                       </div>
                     </div>
                   </div>

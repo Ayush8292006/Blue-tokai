@@ -246,34 +246,65 @@ export default function KnowYourFarmSection() {
           </div>
         </div>
 
-        {/* Mobile Swipeable Estate Cards */}
-        <div className="md:hidden pt-8 -mx-5 px-5 flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar">
-          {FARMS.map((farm) => (
-            <article
-              key={farm.id}
-              className="snap-center shrink-0 w-[84vw] bg-[#101A19] border border-[#C89B5E]/25 rounded-[6px] overflow-hidden"
-            >
-              <div className="aspect-[16/10] bg-[#161311]">
-                <img
-                  src={farm.image}
-                  alt={farm.name}
-                  loading="lazy"
-                  className="w-full h-full object-cover photo-grade"
-                />
+        {/* Mobile Interactive Estate Selector + Swipeable Cards */}
+        <div className="md:hidden pt-6">
+          <div className="flex items-center justify-between mb-3">
+            <span className="mono-data text-[10px] text-[#C89B5E]">TAP OR SWIPE ESTATES</span>
+            <span className="mono-data text-[10px] text-[#FAF7F2]/55">{FARMS.length} FEATURED</span>
+          </div>
+
+          <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-4">
+            {FARMS.map((farm) => (
+              <button
+                key={farm.id}
+                type="button"
+                onClick={() => setSelected(farm)}
+                className={`min-h-[38px] px-3 py-1.5 rounded-[4px] mono-data text-[10px] whitespace-nowrap border transition-colors ${
+                  selected.id === farm.id
+                    ? 'bg-[#C89B5E] border-[#C89B5E] text-[#0B0A09] font-medium'
+                    : 'bg-[#101A19] border-[#FAF7F2]/15 text-[#FAF7F2]/75'
+                }`}
+              >
+                {farm.name.replace(' Estate', '').replace(' Partner Estates', '')}
+              </button>
+            ))}
+          </div>
+
+          <article className="bg-[#101A19] border border-[#C89B5E]/25 rounded-[6px] overflow-hidden">
+            <div className="aspect-[16/10] bg-[#161311] relative">
+              <img
+                src={selected.image}
+                alt={selected.name}
+                className="w-full h-full object-cover photo-grade"
+              />
+              <span className="mono-data text-[9px] bg-[#0B0A09]/90 text-[#C89B5E] px-2.5 py-1 rounded-[3px] absolute bottom-3 left-3">
+                {selected.altitude}
+              </span>
+            </div>
+            <div className="p-5">
+              <p className="mono-data text-[10px] text-[#C89B5E] mb-1">
+                {selected.region} · {selected.state}
+              </p>
+              <h3 className="font-editorial text-2xl mb-2">{selected.name}</h3>
+              <p className="text-sm text-[#FAF7F2]/78 leading-relaxed mb-4">{selected.summary}</p>
+              <div className="flex flex-wrap gap-1.5 mb-4">
+                {selected.notes.map((n) => (
+                  <span
+                    key={n}
+                    className="mono-data text-[9px] px-2 py-0.5 bg-[#0A7B73]/25 border border-[#0A7B73]/50 text-[#FAF7F2] rounded-[3px]"
+                  >
+                    {n}
+                  </span>
+                ))}
               </div>
-              <div className="p-5">
-                <p className="mono-data text-[10px] text-[#C89B5E] mb-1">
-                  {farm.region} · {farm.state}
-                </p>
-                <h3 className="font-editorial text-2xl mb-2">{farm.name}</h3>
-                <p className="text-xs text-[#FAF7F2]/75 leading-relaxed mb-4">{farm.summary}</p>
-                <div className="flex items-center justify-between mono-data text-[10px] text-[#FAF7F2]/65 pt-3 hairline-dark-t">
-                  <span>{farm.altitude}</span>
-                  <span>{farm.process}</span>
-                </div>
+              <div className="flex items-center justify-between mono-data text-[10px] text-[#FAF7F2]/70 pt-3 hairline-dark-t">
+                <span>{selected.process}</span>
+                <Link to="/farms" className="text-[#C89B5E]">
+                  Estate Story →
+                </Link>
               </div>
-            </article>
-          ))}
+            </div>
+          </article>
         </div>
       </div>
     </section>

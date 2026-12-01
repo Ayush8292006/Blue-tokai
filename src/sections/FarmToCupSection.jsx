@@ -150,36 +150,87 @@ export default function FarmToCupSection() {
         </div>
       </div>
 
-      {/* Mobile Stacked Steps (< 768px) */}
-      <div className="md:hidden px-5 py-16">
-        <div className="mb-10">
-          <p className="section-label text-[#C89B5E] mb-3">01 — FARM TO CUP</p>
-          <h2 className="font-editorial text-4xl leading-tight">
+      {/* Mobile Interactive App-Style Stepper (< 768px) */}
+      <div className="md:hidden px-4 py-14">
+        <div className="mb-6">
+          <p className="section-label text-[#C89B5E] mb-2">01 — FARM TO CUP</p>
+          <h2 className="font-editorial text-3xl leading-tight">
             Five deliberate steps from <em className="italic text-[#C89B5E]">estate</em> to cup.
           </h2>
         </div>
 
-        <div className="space-y-12">
-          {steps.map((step) => (
-            <article key={step.num} className="hairline-dark-t pt-6">
-              <div className="flex items-baseline justify-between mb-3">
-                <span className="font-editorial italic text-3xl text-[#C89B5E]">{step.num}</span>
-                <span className="mono-data text-[10px] text-[#7A7268]">{step.meta}</span>
-              </div>
-              <div className="aspect-[16/10] rounded-[6px] overflow-hidden bg-[#161311] border border-[#C89B5E]/25 mb-4">
+        {/* Tappable step pills */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-4">
+          {steps.map((step, idx) => (
+            <button
+              key={step.num}
+              type="button"
+              onClick={() => setActiveIndex(idx)}
+              className={`min-h-[38px] px-3.5 py-1.5 rounded-[4px] mono-data text-[10px] whitespace-nowrap border transition-colors ${
+                activeIndex === idx
+                  ? 'bg-[#C89B5E] text-[#0B0A09] border-[#C89B5E] font-medium'
+                  : 'bg-[#161311] text-[#FAF7F2]/75 border-[#FAF7F2]/15'
+              }`}
+            >
+              {step.num} · {step.title}
+            </button>
+          ))}
+        </div>
+
+        {/* Active Step Card */}
+        {(() => {
+          const step = steps[activeIndex] || steps[0];
+          return (
+            <article className="bg-[#161311] border border-[#C89B5E]/25 rounded-[6px] overflow-hidden">
+              <div className="relative aspect-[16/10] bg-[#0B0A09]">
                 <img
                   src={step.image}
                   alt={`${step.title} — ${step.subtitle}`}
-                  loading="lazy"
                   className="w-full h-full object-cover photo-grade"
                 />
+                <span className="mono-data text-[9px] bg-[#0B0A09]/90 border border-[#C89B5E]/35 text-[#FAF7F2] px-2.5 py-1 rounded-[3px] absolute bottom-3 left-3">
+                  {step.meta}
+                </span>
               </div>
-              <h3 className="font-editorial text-3xl mb-1">{step.title}</h3>
-              <p className="mono-data text-[10px] text-[#0A7B73] mb-2">{step.subtitle}</p>
-              <p className="text-sm text-[#FAF7F2]/75 leading-relaxed">{step.copy}</p>
+              <div className="p-5">
+                <div className="flex items-baseline justify-between mb-1">
+                  <h3 className="font-editorial text-3xl">{step.title}</h3>
+                  <span className="font-editorial italic text-2xl text-[#C89B5E]">{step.num}</span>
+                </div>
+                <p className="mono-data text-[10px] text-[#0A7B73] mb-3">{step.subtitle}</p>
+                <p className="text-sm text-[#FAF7F2]/80 leading-relaxed">{step.copy}</p>
+
+                {/* Prev / Next Step Bar */}
+                <div className="mt-5 pt-4 hairline-dark-t flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex((i) => (i === 0 ? steps.length - 1 : i - 1))}
+                    className="min-h-[40px] px-3.5 py-1.5 rounded-[4px] border border-[#FAF7F2]/20 mono-data text-[10px] text-[#FAF7F2]/80"
+                  >
+                    ← Prev
+                  </button>
+                  <div className="flex items-center gap-1.5">
+                    {steps.map((s, idx) => (
+                      <span
+                        key={s.num}
+                        className={`h-1.5 rounded-full transition-all ${
+                          idx === activeIndex ? 'w-5 bg-[#C89B5E]' : 'w-1.5 bg-[#FAF7F2]/25'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex((i) => (i + 1) % steps.length)}
+                    className="min-h-[40px] px-3.5 py-1.5 rounded-[4px] bg-[#1B45C8] mono-data text-[10px] text-[#FAF7F2]"
+                  >
+                    Next →
+                  </button>
+                </div>
+              </div>
             </article>
-          ))}
-        </div>
+          );
+        })()}
       </div>
     </section>
   );
